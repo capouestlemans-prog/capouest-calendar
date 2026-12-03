@@ -1,27 +1,44 @@
-scheduler.templates.quick_info_content = function(start, end, ev) {
-    if (!ev.ical) return "";
+(function () {
 
-    const match = ev.ical.match(
-        /DESCRIPTION:([\s\S]*?)(?:\r?\n[A-Z-]+[:;])/
-    );
+    function installCapOuestPopup() {
 
-    if (!match) return "";
+        if (typeof scheduler === "undefined" || !scheduler.templates) {
+            setTimeout(installCapOuestPopup, 100);
+            return;
+        }
 
-    let description = match[1]
-        .replace(/\r?\n[ \t]/g, "")
-        .replace(/\\n/g, "\n")
-        .replace(/\\,/g, ",")
-        .replace(/\\;/g, ";")
-        .replace(/\\\\/g, "\\");
+        scheduler.templates.quick_info_content = function(start, end, ev) {
+            if (!ev.ical) return "";
 
-    const div = document.createElement("div");
-    div.textContent = description;
-    description = div.innerHTML;
+            const match = ev.ical.match(
+                /DESCRIPTION:([\s\S]*?)(?:\r?\n[A-Z-]+[:;])/
+            );
 
-    description = description.replace(
-        /^(SKIPPER\s*:.*)$/gmi,
-        "<strong>$1</strong>"
-    );
+            if (!match) return "";
 
-    return description.replace(/\n/g, "<br>");
-};
+            let description = match[1]
+                .replace(/\r?\n[ \t]/g, "")
+                .replace(/\\n/g, "\n")
+                .replace(/\\,/g, ",")
+                .replace(/\\;/g, ";")
+                .replace(/\\\\/g, "\\");
+
+            const div = document.createElement("div");
+            div.textContent = description;
+            description = div.innerHTML;
+
+            description = description.replace(
+                /^(SKIPPER\s*:.*)$/gmi,
+                "<strong>$1</strong>"
+            );
+
+            return description.replace(/\n/g, "<br>");
+        };
+
+        console.log("CAP OUEST : popup installee");
+    }
+
+    /* Laisser Open Web Calendar terminer son initialisation */
+    setTimeout(installCapOuestPopup, 1000);
+
+})();
