@@ -69,75 +69,6 @@ function installerCapOuest(){
  return d.replace(/\n/g,"<br>");
  }
 
- /* GOOGLE AGENDA - ANDROID */
- function googleDate(d){
- return d.toISOString()
- .replace(/[-:]/g,"")
- .replace(/\.\d{3}/,"");
- }
-
- function googleAgenda(e){
- const l=typeof e.location==="string"
- ?e.location:e.location?.text||"";
-
- let u="https://calendar.google.com/calendar/render?action=TEMPLATE"+
- "&text="+encodeURIComponent(e.text||"")+
- "&dates="+googleDate(e.start_date)+"/"+googleDate(e.end_date);
-
- if(l)u+="&location="+encodeURIComponent(l);
-
- const d=description(e);
- if(d)u+="&details="+encodeURIComponent(d);
-
- return u;
- }
-
- function adapterAjoutCalendrier(id){
- if(!/Android/i.test(navigator.userAgent))return;
-
- setTimeout(function(){
- const elements=[...document.querySelectorAll("a,button")];
-
- const b=elements.find(function(e){
- const t=(e.textContent||"")
- .trim().toLowerCase()
- .normalize("NFD")
- .replace(/[\u0300-\u036f]/g,"");
-
- return t.includes("ajouter")&&
- (t.includes("calendrier")||t.includes("agenda"));
- });
-
- if(!b)return;
-
- /* Mémoriser l'événement concerné */
- b.dataset.capouestEvent=id||"";
-
- /* Ne brancher le clic qu'une fois */
- if(b.dataset.capouestGoogle)return;
- b.dataset.capouestGoogle="1";
-
- b.addEventListener("click",function(ev){
- let eid=b.dataset.capouestEvent;
- let evt=eid?scheduler.getEvent(eid):null;
-
- if(!evt){
- const state=scheduler.getState();
- if(state.select_id)evt=scheduler.getEvent(state.select_id);
- }
-
- if(!evt)return;
-
- ev.preventDefault();
- ev.stopPropagation();
- ev.stopImmediatePropagation();
-
- window.location.href=googleAgenda(evt);
- },true);
-
- },150);
- }
-
  /* MOIS */
  scheduler.templates.event_bar_date=()=>"";
  scheduler.templates.event_bar_text=(s,e,x)=>titre(x);
@@ -173,8 +104,13 @@ function installerCapOuest(){
  ?x.location:x.location?.text||"";
 
  if(l){
- h+="<strong>Lieu :</strong> "+
- esc(l)+"<br><br>";
+ const maps="https://www.google.com/maps/search/?api=1&query="+
+ encodeURIComponent(l);
+
+ h+='<strong>Lieu :</strong> '+
+ '<a href="'+maps+
+ '" target="_blank" rel="noopener noreferrer">'+
+ esc(l)+'</a><br><br>';
  }
 
  return h+descHTML(x);
@@ -257,28 +193,4 @@ function installerCapOuest(){
  }
 
  function appliquerAffichage(){
- titreCapOuest();
- renommerListe();
- joursCourts();
- centrerJours();
- ajouterDossiers();
- }
-
- appliquerAffichage();
-
- scheduler.attachEvent("onViewChange",function(){
- setTimeout(appliquerAffichage,100);
- return true;
- });
-
- /* Sur Android, adapter le bouton natif après ouverture événement */
- scheduler.attachEvent("onClick",function(id){
- adapterAjoutCalendrier(id);
- return true;
- });
-
- console.log("CAP OUEST : personnalisation installée");
-}
-
-setTimeout(installerCapOuest,1500);
-})();
+ titreCapOuest
