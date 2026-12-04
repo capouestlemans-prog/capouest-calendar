@@ -51,7 +51,9 @@ function installerCapOuest(){
   const m=i.match(
    /(?:^|\r?\n)DESCRIPTION(?:;[^:\r\n]*)?:([^\r\n]*)/i
   );
+
   if(!m)return"";
+
   return m[1]
    .replace(/\\n/gi,"\n")
    .replace(/\\,/g,",")
@@ -62,10 +64,12 @@ function installerCapOuest(){
  function descHTML(e){
   let d=description(e);
   if(!d)return"";
+
   d=esc(d).replace(
    /^(SKIPPER\s*:.*)$/gmi,
    "<strong>$1</strong>"
   );
+
   return d.replace(/\n/g,"<br>");
  }
 
@@ -79,6 +83,7 @@ function installerCapOuest(){
 
  scheduler.templates.agenda_day=function(d){
   const j=["Dim","Lun","Mar","Mer","Jeu","Ven","Sam"];
+
   return j[d.getDay()]+" "+
    String(d.getDate()).padStart(2,"0")+"/"+
    String(d.getMonth()+1).padStart(2,"0");
@@ -111,49 +116,16 @@ function installerCapOuest(){
   return h+descHTML(x);
  };
 
- /* DOSSIER PARTAGE */
- function ajouterDossier(){
-  if(document.getElementById("capouest-dossier"))return;
+ /* JOURS COURTS MOIS */
+ function joursCourts(){
+  const jours={
+   "Lundi":"Lun",
+   "Mardi":"Mar",
+   "Mercredi":"Mer",
+   "Jeudi":"Jeu",
+   "Vendredi":"Ven",
+   "Samedi":"Sam",
+   "Dimanche":"Dim"
+  };
 
-  const agenda=document.querySelector(
-   '.dhx_cal_tab[name="agenda_tab"]'
-  );
-
-  if(!agenda)return;
-
-  const a=document.createElement("a");
-  a.id="capouest-dossier";
-  a.href="https://capouest.girofle.cloud/s/p3sBSXWeX2CcgcT?path=/";
-  a.target="_blank";
-  a.rel="noopener noreferrer";
-  a.innerHTML=
-   '<span style="font-size:15px;margin-right:5px">▱</span>DOSSIERS';
-
-  a.style.cssText=
-   "position:absolute;"+
-   "left:"+(agenda.offsetLeft+agenda.offsetWidth+8)+"px;"+
-   "top:"+agenda.offsetTop+"px;"+
-   "height:"+agenda.offsetHeight+"px;"+
-   "box-sizing:border-box;padding:0 12px;"+
-   "border:1px solid #0795d2;background:#fff;"+
-   "color:#0795d2;font:bold 12px Arial,sans-serif;"+
-   "text-decoration:none;display:flex;"+
-   "align-items:center;justify-content:center;"+
-   "white-space:nowrap;z-index:20";
-
-  agenda.parentElement.appendChild(a);
- }
-
- ajouterDossier();
-
- /* Recréer le bouton lors d'un changement de vue */
- scheduler.attachEvent("onViewChange",function(){
-  setTimeout(ajouterDossier,100);
-  return true;
- });
-
- console.log("CAP OUEST : personnalisation installée");
-}
-
-setTimeout(installerCapOuest,1500);
-})();
+  document.querySelectorAll(".dhx_scale
