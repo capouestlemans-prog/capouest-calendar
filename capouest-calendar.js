@@ -127,7 +127,7 @@ function installerCapOuest(){
   a.target="_blank";
   a.rel="noopener noreferrer";
   a.innerHTML=
-   '<span style="font-size:15px;margin-right:5px">▱</span>DOSSIER';
+   '<span style="font-size:15px;margin-right:5px">▱</span>DOSSIERS';
 
   a.style.cssText=
    "position:absolute;"+
