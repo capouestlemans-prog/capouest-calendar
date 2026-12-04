@@ -1,193 +1,164 @@
 /* CAP OUEST - Open Web Calendar */
-(function(){
-"use strict";
 
-function installerCapOuest(){
- if(typeof scheduler==="undefined"||!scheduler.templates){
- console.error("CAP OUEST : Scheduler indisponible");
- return;
- }
+(function () {
+    "use strict";
 
- function esc(t){
- const d=document.createElement("div");
- d.textContent=String(t??"");
- return d.innerHTML;
- }
+    function installerCapOuest() {
 
- function heure(d){
- return String(d.getHours()).padStart(2,"0")+":"+
- String(d.getMinutes()).padStart(2,"0");
- }
+        if (typeof scheduler === "undefined" ||
+            !scheduler.templates) {
+            console.error("CAP OUEST : Scheduler indisponible");
+            return;
+        }
 
- function cats(e){
- return(e.categories||[]).map(c=>String(c)
- .normalize("NFD").replace(/[\u0300-\u036f]/g,"")
- .toLowerCase());
- }
+        function escapeHTML(text) {
+            const div = document.createElement("div");
+            div.textContent = String(text ?? "");
+            return div.innerHTML;
+        }
 
- function emoji(e){
- const c=cats(e);
- if(c.includes("voyage"))return"⛵";
- if(c.includes("education"))return"🔧";
- if(c.includes("reunion"))return"📅";
- return"";
- }
+        function formatHeure(date) {
+            return String(date.getHours()).padStart(2, "0")
+                + ":"
+                + String(date.getMinutes()).padStart(2, "0");
+        }
 
- function titre(e){
- const x=emoji(e),t=esc(e.text||"");
- return x?x+" "+t:t;
- }
+        function categories(ev) {
+            return (ev.categories || [])
+                .map(c => String(c).normalize("NFD")
+                    .replace(/[\u0300-\u036f]/g, "")
+                    .toLowerCase());
+        }
 
- function avecHeures(e){
- return !!e.ical &&
- !/DTSTART;VALUE=DATE:/i.test(e.ical) &&
- e.start_date instanceof Date &&
- e.end_date instanceof Date;
- }
+        function emojiEvenement(ev) {
+            const cats = categories(ev);
 
- function description(e){
- if(!e.ical)return"";
- const i=e.ical.replace(/\r?\n[ \t]/g,"");
- const m=i.match(
- /(?:^|\r?\n)DESCRIPTION(?:;[^:\r\n]*)?:([^\r\n]*)/i
- );
- if(!m)return"";
- return m[1]
- .replace(/\\n/gi,"\n")
- .replace(/\\,/g,",")
- .replace(/\\;/g,";")
- .replace(/\\\\/g,"\\");
- }
+            if (cats.includes("voyage")) return "⛵";
+            if (cats.includes("education")) return "🔧";
+            if (cats.includes("reunion")) return "📅";
 
- /* TELEPHONES CLIQUABLES */
- function telephones(h){
- return h.replace(
- /(\+33[\s.\-]?[1-9](?:[\s.\-]?\d{2}){4}|0[1-9](?:[\s.\-]?\d{2}){4})/g,
- function(n){
-  const tel=n.replace(/[\s.\-]/g,"");
-  return '<a href="tel:'+tel+'">'+n+"</a>";
- });
- }
+            return "";
+        }
 
- function descHTML(e){
- let d=description(e);
- if(!d)return"";
+        function titreAvecEmoji(ev) {
+            const emoji = emojiEvenement(ev);
+            const titre = escapeHTML(ev.text || "");
 
- d=esc(d).replace(
- /^(SKIPPER\s*:.*)$/gmi,
- "<strong>$1</strong>"
- );
+            return emoji ? emoji + " " + titre : titre;
+        }
 
- d=d.replace(/\n/g,"<br>");
+        function evenementAvecHoraires(ev) {
+            if (!ev.ical) return false;
 
- return telephones(d);
- }
+            if (/DTSTART;VALUE=DATE:/i.test(ev.ical)) {
+                return false;
+            }
 
- /* MOIS */
- scheduler.templates.event_bar_date=()=>"";
- scheduler.templates.event_bar_text=(s,e,x)=>titre(x);
- scheduler.templates.event_text=(s,e,x)=>titre(x);
+            return ev.start_date instanceof Date &&
+                ev.end_date instanceof Date;
+        }
 
- /* LISTE */
- scheduler.templates.agenda_text=(s,e,x)=>titre(x);
+        function extraireDescription(ev) {
+            if (!ev.ical) return "";
 
- scheduler.templates.agenda_day=function(d){
- const j=["Dim","Lun","Mar","Mer","Jeu","Ven","Sam"];
- return j[d.getDay()]+" "+
- String(d.getDate()).padStart(2,"0")+"/"+
- String(d.getMonth()+1).padStart(2,"0");
- };
+            const ical = ev.ical.replace(/\r?\n[ \t]/g, "");
 
- /* POPUP */
- scheduler.templates.quick_info_title=(s,e,x)=>
- '<span style="font-size:16px;font-weight:600;">'+
- titre(x)+"</span>";
+            const match = ical.match(
+                /(?:^|\r?\n)DESCRIPTION(?:;[^:\r\n]*)?:([^\r\n]*(?:\r?\n[ \t][^\r\n]*)*)/i
+            );
 
- scheduler.templates.quick_info_date=()=>"";
+            if (!match) return "";
 
- scheduler.templates.quick_info_content=function(s,e,x){
- let h="";
+            return match[1]
+                .replace(/\\n/gi, "\n")
+                .replace(/\\,/g, ",")
+                .replace(/\\;/g, ";")
+                .replace(/\\\\/g, "\\");
+        }
 
- if(avecHeures(x)){
- h+="<strong>Horaire :</strong> "+
- heure(x.start_date)+" - "+
- heure(x.end_date)+"<br>";
- }
+        function formaterDescription(ev) {
+            let description = extraireDescription(ev);
 
- const l=typeof x.location==="string"
- ?x.location:x.location?.text||"";
+            if (!description) return "";
 
- /* LIEU -> GOOGLE MAPS */
- if(l){
- const maps="https://www.google.com/maps/search/?api=1&query="+
- encodeURIComponent(l);
+            description = escapeHTML(description);
 
- h+='<strong>Lieu :</strong> '+
- '<a href="'+maps+
- '" target="_blank" rel="noopener noreferrer">'+
- esc(l)+'</a><br><br>';
- }
+            description = description.replace(
+                /^(SKIPPER\s*:.*)$/gmi,
+                "<strong>$1</strong>"
+            );
 
- return h+descHTML(x);
- };
+            return description.replace(/\n/g, "<br>");
+        }
 
- /* TITRE CAP OUEST */
- function titreCapOuest(){
- const t=document.querySelector(".dhx_cal_date");
- if(!t)return;
+        /* GRILLE MENSUELLE */
 
- const txt=t.textContent.trim();
+        scheduler.templates.event_bar_date = function () {
+            return "";
+        };
 
- if(!txt.startsWith("CAP OUEST")){
- t.textContent="CAP OUEST • "+txt;
- }
- }
+        scheduler.templates.event_bar_text = function(start, end, ev) {
+            return titreAvecEmoji(ev);
+        };
 
- /* JOURS COURTS */
- function joursCourts(){
- const j={
- "Lundi":"Lun","Mardi":"Mar","Mercredi":"Mer",
- "Jeudi":"Jeu","Vendredi":"Ven",
- "Samedi":"Sam","Dimanche":"Dim"
- };
+        scheduler.templates.event_text = function(start, end, ev) {
+            return titreAvecEmoji(ev);
+        };
 
- document.querySelectorAll(".dhx_scale_bar").forEach(e=>{
- const n=e.getAttribute("aria-label");
- if(j[n])e.textContent=j[n];
- });
- }
+        /* VUE AGENDA */
 
- /* NUMEROS CENTRES */
- function centrerJours(){
- document.querySelectorAll(".dhx_month_head").forEach(e=>{
- e.style.setProperty("display","flex","important");
- e.style.setProperty("justify-content","center","important");
- e.style.setProperty("align-items","center","important");
- e.style.setProperty("padding","0","important");
- });
- }
+        scheduler.templates.agenda_text = function(start, end, ev) {
+            return titreAvecEmoji(ev);
+        };
 
- /* AGENDA -> LISTE */
- function renommerListe(){
- const a=document.querySelector(
- '.dhx_cal_tab[name="agenda_tab"]'
- );
- if(a)a.textContent="LISTE";
- }
+        /* POPUP : TITRE */
 
- /* DOSSIERS */
- function ajouterDossiers(){
- if(document.getElementById("capouest-dossiers"))return;
+        scheduler.templates.quick_info_title = function(start, end, ev) {
+            return '<span style="font-size:16px;font-weight:600;">'
+                + titreAvecEmoji(ev)
+                + "</span>";
+        };
 
- const liste=document.querySelector(
- '.dhx_cal_tab[name="agenda_tab"]'
- );
- if(!liste)return;
+        /* POPUP : MASQUER DATE STANDARD */
 
- const a=document.createElement("a");
- a.id="capouest-dossiers";
- a.href="https://capouest.girofle.cloud/s/p3sBSXWeX2CcgcT?path=/";
- a.target="_blank";
- a.rel="noopener noreferrer";
- a.innerHTML=
- '<span style="font-size:15px;margin-right:5px">▱</span
+        scheduler.templates.quick_info_date = function() {
+            return "";
+        };
+
+        /* POPUP : CONTENU */
+
+        scheduler.templates.quick_info_content = function(start, end, ev) {
+            let html = "";
+
+            if (evenementAvecHoraires(ev)) {
+                html += "<strong>Horaire :</strong> "
+                    + formatHeure(ev.start_date)
+                    + " - "
+                    + formatHeure(ev.end_date)
+                    + "<br>";
+            }
+
+            const lieu = typeof ev.location === "string"
+                ? ev.location
+                : ev.location?.text || "";
+
+            if (lieu) {
+                html += "<strong>Lieu :</strong> "
+                    + escapeHTML(lieu)
+                    + "<br><br>";
+            }
+
+            html += formaterDescription(ev);
+
+            return html;
+        };
+
+        scheduler.updateView();
+
+        console.log("CAP OUEST : personnalisation installée");
+    }
+
+    /* Installation différée validée précédemment */
+    setTimeout(installerCapOuest, 1500);
+
+})();
