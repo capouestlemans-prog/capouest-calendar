@@ -112,30 +112,45 @@ function installerCapOuest(){
  };
 
  /* DOSSIER PARTAGE */
- if(!document.getElementById("capouest-dossier")){
-  const nav=document.querySelector(".dhx_cal_navline");
+ function ajouterDossier(){
+  if(document.getElementById("capouest-dossier"))return;
 
-  if(nav){
-   const a=document.createElement("a");
+  const agenda=document.querySelector(
+   '.dhx_cal_tab[name="agenda_tab"]'
+  );
 
-   a.id="capouest-dossier";
-   a.href="https://capouest.girofle.cloud/s/p3sBSXWeX2CcgcT?path=/";
-   a.target="_blank";
-   a.rel="noopener noreferrer";
-   a.textContent="📁 DOSSIER PARTAGÉ";
+  if(!agenda)return;
 
-   a.style.cssText=
-    "position:absolute;left:165px;top:10px;"+
-    "height:25px;padding:0 9px;"+
-    "border:1px solid #1687c9;color:#1687c9;"+
-    "background:#fff;text-decoration:none;"+
-    "font:11px Arial,sans-serif;"+
-    "display:flex;align-items:center;z-index:20;"+
-    "white-space:nowrap";
+  const a=document.createElement("a");
+  a.id="capouest-dossier";
+  a.href="https://capouest.girofle.cloud/s/p3sBSXWeX2CcgcT?path=/";
+  a.target="_blank";
+  a.rel="noopener noreferrer";
+  a.innerHTML=
+   '<span style="font-size:15px;margin-right:5px">▱</span>DOSSIER';
 
-   nav.appendChild(a);
-  }
+  a.style.cssText=
+   "position:absolute;"+
+   "left:"+(agenda.offsetLeft+agenda.offsetWidth+8)+"px;"+
+   "top:"+agenda.offsetTop+"px;"+
+   "height:"+agenda.offsetHeight+"px;"+
+   "box-sizing:border-box;padding:0 12px;"+
+   "border:1px solid #0795d2;background:#fff;"+
+   "color:#0795d2;font:bold 12px Arial,sans-serif;"+
+   "text-decoration:none;display:flex;"+
+   "align-items:center;justify-content:center;"+
+   "white-space:nowrap;z-index:20";
+
+  agenda.parentElement.appendChild(a);
  }
+
+ ajouterDossier();
+
+ /* Recréer le bouton lors d'un changement de vue */
+ scheduler.attachEvent("onViewChange",function(){
+  setTimeout(ajouterDossier,100);
+  return true;
+ });
 
  console.log("CAP OUEST : personnalisation installée");
 }
