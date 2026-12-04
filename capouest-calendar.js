@@ -69,12 +69,12 @@ function installerCapOuest(){
   return d.replace(/\n/g,"<br>");
  }
 
- /* MOIS */
+ /* VUE MOIS */
  scheduler.templates.event_bar_date=()=>"";
  scheduler.templates.event_bar_text=(s,e,x)=>titre(x);
  scheduler.templates.event_text=(s,e,x)=>titre(x);
 
- /* AGENDA */
+ /* VUE AGENDA */
  scheduler.templates.agenda_text=(s,e,x)=>titre(x);
 
  scheduler.templates.agenda_day=function(d){
@@ -110,6 +110,32 @@ function installerCapOuest(){
 
   return h+descHTML(x);
  };
+
+ /* DOSSIER PARTAGE */
+ if(!document.getElementById("capouest-dossier")){
+  const nav=document.querySelector(".dhx_cal_navline");
+
+  if(nav){
+   const a=document.createElement("a");
+
+   a.id="capouest-dossier";
+   a.href="https://capouest.girofle.cloud/s/p3sBSXWeX2CcgcT?path=/";
+   a.target="_blank";
+   a.rel="noopener noreferrer";
+   a.textContent="📁 DOSSIER PARTAGÉ";
+
+   a.style.cssText=
+    "position:absolute;left:165px;top:10px;"+
+    "height:25px;padding:0 9px;"+
+    "border:1px solid #1687c9;color:#1687c9;"+
+    "background:#fff;text-decoration:none;"+
+    "font:11px Arial,sans-serif;"+
+    "display:flex;align-items:center;z-index:20;"+
+    "white-space:nowrap";
+
+   nav.appendChild(a);
+  }
+ }
 
  console.log("CAP OUEST : personnalisation installée");
 }
