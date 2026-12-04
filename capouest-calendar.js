@@ -111,6 +111,18 @@ function installerCapOuest(){
   return h+descHTML(x);
  };
 
+ /* TITRE CAP OUEST */
+ function titreCapOuest(){
+  const t=document.querySelector(".dhx_cal_date");
+  if(!t)return;
+
+  const txt=t.textContent.trim();
+
+  if(!txt.startsWith("CAP OUEST")){
+   t.textContent="CAP OUEST • "+txt;
+  }
+ }
+
  /* JOURS COURTS */
  function joursCourts(){
   const j={
@@ -135,7 +147,7 @@ function installerCapOuest(){
   });
  }
 
- /* RENOMMER AGENDA EN LISTE */
+ /* AGENDA -> LISTE */
  function renommerListe(){
   const a=document.querySelector(
    '.dhx_cal_tab[name="agenda_tab"]'
@@ -176,6 +188,7 @@ function installerCapOuest(){
  }
 
  function appliquerAffichage(){
+  titreCapOuest();
   renommerListe();
   joursCourts();
   centrerJours();
