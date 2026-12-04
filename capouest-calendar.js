@@ -51,9 +51,7 @@ function installerCapOuest(){
   const m=i.match(
    /(?:^|\r?\n)DESCRIPTION(?:;[^:\r\n]*)?:([^\r\n]*)/i
   );
-
   if(!m)return"";
-
   return m[1]
    .replace(/\\n/gi,"\n")
    .replace(/\\,/g,",")
@@ -64,26 +62,23 @@ function installerCapOuest(){
  function descHTML(e){
   let d=description(e);
   if(!d)return"";
-
   d=esc(d).replace(
    /^(SKIPPER\s*:.*)$/gmi,
    "<strong>$1</strong>"
   );
-
   return d.replace(/\n/g,"<br>");
  }
 
- /* VUE MOIS */
+ /* MOIS */
  scheduler.templates.event_bar_date=()=>"";
  scheduler.templates.event_bar_text=(s,e,x)=>titre(x);
  scheduler.templates.event_text=(s,e,x)=>titre(x);
 
- /* VUE AGENDA */
+ /* LISTE */
  scheduler.templates.agenda_text=(s,e,x)=>titre(x);
 
  scheduler.templates.agenda_day=function(d){
   const j=["Dim","Lun","Mar","Mer","Jeu","Ven","Sam"];
-
   return j[d.getDay()]+" "+
    String(d.getDate()).padStart(2,"0")+"/"+
    String(d.getMonth()+1).padStart(2,"0");
@@ -116,27 +111,23 @@ function installerCapOuest(){
   return h+descHTML(x);
  };
 
- /* JOURS COURTS MOIS */
+ /* JOURS COURTS */
  function joursCourts(){
-  const jours={
-   "Lundi":"Lun",
-   "Mardi":"Mar",
-   "Mercredi":"Mer",
-   "Jeudi":"Jeu",
-   "Vendredi":"Ven",
-   "Samedi":"Sam",
-   "Dimanche":"Dim"
+  const j={
+   "Lundi":"Lun","Mardi":"Mar","Mercredi":"Mer",
+   "Jeudi":"Jeu","Vendredi":"Ven",
+   "Samedi":"Sam","Dimanche":"Dim"
   };
 
-  document.querySelectorAll(".dhx_scale_bar").forEach(function(e){
-   const nom=e.getAttribute("aria-label");
-   if(jours[nom])e.textContent=jours[nom];
+  document.querySelectorAll(".dhx_scale_bar").forEach(e=>{
+   const n=e.getAttribute("aria-label");
+   if(j[n])e.textContent=j[n];
   });
  }
 
- /* CENTRER NUMEROS MOIS */
+ /* NUMEROS CENTRES */
  function centrerJours(){
-  document.querySelectorAll(".dhx_month_head").forEach(function(e){
+  document.querySelectorAll(".dhx_month_head").forEach(e=>{
    e.style.setProperty("display","flex","important");
    e.style.setProperty("justify-content","center","important");
    e.style.setProperty("align-items","center","important");
@@ -144,31 +135,36 @@ function installerCapOuest(){
   });
  }
 
+ /* RENOMMER AGENDA EN LISTE */
+ function renommerListe(){
+  const a=document.querySelector(
+   '.dhx_cal_tab[name="agenda_tab"]'
+  );
+  if(a)a.textContent="LISTE";
+ }
+
  /* DOSSIERS */
  function ajouterDossiers(){
   if(document.getElementById("capouest-dossiers"))return;
 
-  const agenda=document.querySelector(
+  const liste=document.querySelector(
    '.dhx_cal_tab[name="agenda_tab"]'
   );
-
-  if(!agenda)return;
+  if(!liste)return;
 
   const a=document.createElement("a");
-
   a.id="capouest-dossiers";
   a.href="https://capouest.girofle.cloud/s/p3sBSXWeX2CcgcT?path=/";
   a.target="_blank";
   a.rel="noopener noreferrer";
-
   a.innerHTML=
    '<span style="font-size:15px;margin-right:5px">▱</span>DOSSIERS';
 
   a.style.cssText=
    "position:absolute;"+
-   "left:"+(agenda.offsetLeft+agenda.offsetWidth+8)+"px;"+
-   "top:"+agenda.offsetTop+"px;"+
-   "height:"+agenda.offsetHeight+"px;"+
+   "left:"+(liste.offsetLeft+liste.offsetWidth+8)+"px;"+
+   "top:"+liste.offsetTop+"px;"+
+   "height:"+liste.offsetHeight+"px;"+
    "box-sizing:border-box;padding:0 12px;"+
    "border:1px solid #0795d2;background:#fff;"+
    "color:#0795d2;font:bold 12px Arial,sans-serif;"+
@@ -176,11 +172,11 @@ function installerCapOuest(){
    "align-items:center;justify-content:center;"+
    "white-space:nowrap;z-index:20";
 
-  agenda.parentElement.appendChild(a);
+  liste.parentElement.appendChild(a);
  }
 
- /* APPLICATION AFFICHAGE */
  function appliquerAffichage(){
+  renommerListe();
   joursCourts();
   centrerJours();
   ajouterDossiers();
@@ -188,7 +184,6 @@ function installerCapOuest(){
 
  appliquerAffichage();
 
- /* CHANGEMENT MOIS / AGENDA */
  scheduler.attachEvent("onViewChange",function(){
   setTimeout(appliquerAffichage,100);
   return true;
