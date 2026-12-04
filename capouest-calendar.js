@@ -108,3 +108,60 @@
         font-size: 11px !important;
     }
 }
+/* CAP OUEST - Bouton Dossier Partage */
+
+(function () {
+  "use strict";
+
+  const url =
+    "https://capouest.girofle.cloud/s/p3sBSXWeX2CcgcT?path=/";
+
+  function ajouterBouton() {
+    const barre = document.querySelector(".dhx_cal_navline");
+
+    if (!barre || document.getElementById("capouest-partage")) {
+      return;
+    }
+
+    const bouton = document.createElement("a");
+
+    bouton.id = "capouest-partage";
+    bouton.href = url;
+    bouton.target = "_blank";
+    bouton.rel = "noopener noreferrer";
+    bouton.textContent = "📁 Dossier partagé";
+
+    bouton.style.cssText = `
+      display:inline-flex;
+      align-items:center;
+      padding:5px 10px;
+      border:1px solid #0046c8;
+      border-radius:4px;
+      color:#0046c8;
+      background:#fff;
+      font:12px Arial,sans-serif;
+      text-decoration:none;
+      white-space:nowrap;
+      margin-left:8px;
+    `;
+
+    const agenda = barre.querySelector(
+      ".dhx_cal_tab[name='agenda_tab']"
+    );
+
+    if (agenda) {
+      agenda.insertAdjacentElement("afterend", bouton);
+    } else {
+      barre.appendChild(bouton);
+    }
+  }
+
+  const observation = new MutationObserver(ajouterBouton);
+
+  observation.observe(document.body, {
+    childList: true,
+    subtree: true
+  });
+
+  ajouterBouton();
+})();
