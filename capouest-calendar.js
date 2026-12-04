@@ -1,113 +1,167 @@
-/* CAP OUEST - DESIGN MARITIME */
+/* CAP OUEST - Open Web Calendar */
 
-/* Fond */
-.dhx_cal_container {
-    background: #FAFBFC !important;
-    font-family: Arial, sans-serif !important;
-}
+(function () {
+    "use strict";
 
-/* Evenements */
-.event {
-    border-radius: 6px !important;
-    border: none !important;
-    font-size: 13px !important;
-    font-weight: 600 !important;
-    line-height: 1.4 !important;
-    cursor: pointer;
-}
+    function installerCapOuest() {
 
-/* Ateliers - Vert sauge */
-.CATEGORY-Éducation,
-.CATEGORY-Éducation .dhx_body,
-.CATEGORY-Éducation .dhx_title {
-    background: #527D68 !important;
-    color: white !important;
-    border-color: #527D68 !important;
-}
+        if (typeof scheduler === "undefined" ||
+            !scheduler.templates) {
+            console.error("CAP OUEST : Scheduler indisponible");
+            return;
+        }
 
-/* Reunions - Terracotta */
-.CATEGORY-Réunion,
-.CATEGORY-Réunion .dhx_body,
-.CATEGORY-Réunion .dhx_title {
-    background: #B77B50 !important;
-    color: white !important;
-    border-color: #B77B50 !important;
-}
+        function escapeHTML(text) {
+            const div = document.createElement("div");
+            div.textContent = String(text ?? "");
+            return div.innerHTML;
+        }
 
-/* Sorties - Bleu ardoise */
-.CATEGORY-Voyage,
-.CATEGORY-Voyage .dhx_body,
-.CATEGORY-Voyage .dhx_title {
-    background: #416C85 !important;
-    color: white !important;
-    border-color: #416C85 !important;
-}
+        function formatHeure(date) {
+            return String(date.getHours()).padStart(2, "0")
+                + ":"
+                + String(date.getMinutes()).padStart(2, "0");
+        }
 
-/* Pastilles : couleur identique */
-.CATEGORY-Éducation .dhx_event_icon,
-.CATEGORY-Éducation::before {
-    background: #527D68 !important;
-    border-color: #527D68 !important;
-}
-.CATEGORY-Réunion .dhx_event_icon,
-.CATEGORY-Réunion::before {
-    background: #B77B50 !important;
-    border-color: #B77B50 !important;
-}
-.CATEGORY-Voyage .dhx_event_icon,
-.CATEGORY-Voyage::before {
-    background: #416C85 !important;
-    border-color: #416C85 !important;
-}
+        function categories(ev) {
+            return (ev.categories || [])
+                .map(c => String(c).normalize("NFD")
+                    .replace(/[\u0300-\u036f]/g, "")
+                    .toLowerCase());
+        }
 
-/* Survol */
-.event:hover {
-    filter: brightness(0.94);
-}
+        function emojiEvenement(ev) {
+            const cats = categories(ev);
 
-/* Annulations */
-.STATUS-CANCELLED {
-    opacity: 0.45 !important;
-    text-decoration: line-through !important;
-}
+            if (cats.includes("voyage")) return "⛵";
+            if (cats.includes("education")) return "🔧";
+            if (cats.includes("reunion")) return "📅";
 
-/* Grille */
-.dhx_month_body {
-    background: white !important;
-    border-color: #E4E9ED !important;
-}
+            return "";
+        }
 
-/* En-tete */
-.dhx_cal_header {
-    background: #F4F7F9 !important;
-}
+        function titreAvecEmoji(ev) {
+            const emoji = emojiEvenement(ev);
+            const titre = escapeHTML(ev.text || "");
 
-.dhx_scale_bar {
-    color: #34495E !important;
-    font-size: 13px !important;
-    font-weight: 600 !important;
-}
+            return emoji ? emoji + " " + titre : titre;
+        }
 
-/* Popup */
-.dhx_cal_qi .dhx_qi_content {
-    font-size: 14px !important;
-    line-height: 1.6 !important;
-    color: #263746 !important;
-}
+        function evenementAvecHoraires(ev) {
+            if (!ev.ical) return false;
 
-.dhx_cal_qi a {
-    color: #416C85 !important;
-}
+            if (/DTSTART;VALUE=DATE:/i.test(ev.ical)) {
+                return false;
+            }
 
-/* Mobile */
-@media (max-width: 600px) {
-    .event {
-        font-size: 12px !important;
+            return ev.start_date instanceof Date &&
+                ev.end_date instanceof Date;
+        }
+
+        function extraireDescription(ev) {
+            if (!ev.ical) return "";
+
+            const ical = ev.ical.replace(/\r?\n[ \t]/g, "");
+
+            const match = ical.match(
+                /(?:^|\r?\n)DESCRIPTION(?:;[^:\r\n]*)?:([^\r\n]*(?:\r?\n[ \t][^\r\n]*)*)/i
+            );
+
+            if (!match) return "";
+
+            return match[1]
+                .replace(/\\n/gi, "\n")
+                .replace(/\\,/g, ",")
+                .replace(/\\;/g, ";")
+                .replace(/\\\\/g, "\\");
+        }
+
+        function formaterDescription(ev) {
+            let description = extraireDescription(ev);
+
+            if (!description) return "";
+
+            description = escapeHTML(description);
+
+            description = description.replace(
+                /^(SKIPPER\s*:.*)$/gmi,
+                "<strong>$1</strong>"
+            );
+
+            return description.replace(/\n/g, "<br>");
+        }
+
+        /* GRILLE MENSUELLE */
+
+        scheduler.templates.event_bar_date = function () {
+            return "";
+        };
+
+        scheduler.templates.event_bar_text = function(start, end, ev) {
+            return titreAvecEmoji(ev);
+        };
+
+        scheduler.templates.event_text = function(start, end, ev) {
+            return titreAvecEmoji(ev);
+        };
+
+        /* VUE AGENDA */
+
+        scheduler.templates.agenda_text = function(start, end, ev) {
+            return titreAvecEmoji(ev);
+        };
+
+        /* POPUP : TITRE */
+
+        scheduler.templates.quick_info_title = function(start, end, ev) {
+            return '<span style="font-size:16px;font-weight:600;">'
+                + titreAvecEmoji(ev)
+                + "</span>";
+        };
+
+        /* POPUP : MASQUER DATE STANDARD */
+
+        scheduler.templates.quick_info_date = function() {
+            return "";
+        };
+
+        /* POPUP : CONTENU */
+
+        scheduler.templates.quick_info_content = function(start, end, ev) {
+            let html = "";
+
+            if (evenementAvecHoraires(ev)) {
+                html += "<strong>Horaire :</strong> "
+                    + formatHeure(ev.start_date)
+                    + " - "
+                    + formatHeure(ev.end_date)
+                    + "<br>";
+            }
+
+            const lieu = typeof ev.location === "string"
+                ? ev.location
+                : ev.location?.text || "";
+
+            if (lieu) {
+                html += "<strong>Lieu :</strong> "
+                    + escapeHTML(lieu)
+                    + "<br><br>";
+            }
+
+            html += formaterDescription(ev);
+
+            return html;
+        };
+
+        scheduler.updateView();
+
+        console.log("CAP OUEST : personnalisation installée");
     }
-    .dhx_scale_bar {
-        font-size: 11px !important;
-    }
-}
+
+    /* Installation différée validée précédemment */
+    setTimeout(installerCapOuest, 1500);
+
+})();
 /* CAP OUEST - Bouton Dossier Partage */
 
 (function () {
