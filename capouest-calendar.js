@@ -128,4 +128,74 @@ function installerCapOuest(){
    "Dimanche":"Dim"
   };
 
-  document.querySelectorAll(".dhx_scale
+  document.querySelectorAll(".dhx_scale_bar").forEach(function(e){
+   const nom=e.getAttribute("aria-label");
+   if(jours[nom])e.textContent=jours[nom];
+  });
+ }
+
+ /* CENTRER NUMEROS MOIS */
+ function centrerJours(){
+  document.querySelectorAll(".dhx_month_head").forEach(function(e){
+   e.style.setProperty("display","flex","important");
+   e.style.setProperty("justify-content","center","important");
+   e.style.setProperty("align-items","center","important");
+   e.style.setProperty("padding","0","important");
+  });
+ }
+
+ /* DOSSIERS */
+ function ajouterDossiers(){
+  if(document.getElementById("capouest-dossiers"))return;
+
+  const agenda=document.querySelector(
+   '.dhx_cal_tab[name="agenda_tab"]'
+  );
+
+  if(!agenda)return;
+
+  const a=document.createElement("a");
+
+  a.id="capouest-dossiers";
+  a.href="https://capouest.girofle.cloud/s/p3sBSXWeX2CcgcT?path=/";
+  a.target="_blank";
+  a.rel="noopener noreferrer";
+
+  a.innerHTML=
+   '<span style="font-size:15px;margin-right:5px">▱</span>DOSSIERS';
+
+  a.style.cssText=
+   "position:absolute;"+
+   "left:"+(agenda.offsetLeft+agenda.offsetWidth+8)+"px;"+
+   "top:"+agenda.offsetTop+"px;"+
+   "height:"+agenda.offsetHeight+"px;"+
+   "box-sizing:border-box;padding:0 12px;"+
+   "border:1px solid #0795d2;background:#fff;"+
+   "color:#0795d2;font:bold 12px Arial,sans-serif;"+
+   "text-decoration:none;display:flex;"+
+   "align-items:center;justify-content:center;"+
+   "white-space:nowrap;z-index:20";
+
+  agenda.parentElement.appendChild(a);
+ }
+
+ /* APPLICATION AFFICHAGE */
+ function appliquerAffichage(){
+  joursCourts();
+  centrerJours();
+  ajouterDossiers();
+ }
+
+ appliquerAffichage();
+
+ /* CHANGEMENT MOIS / AGENDA */
+ scheduler.attachEvent("onViewChange",function(){
+  setTimeout(appliquerAffichage,100);
+  return true;
+ });
+
+ console.log("CAP OUEST : personnalisation installée");
+}
+
+setTimeout(installerCapOuest,1500);
+})();
