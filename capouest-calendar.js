@@ -59,14 +59,28 @@ function installerCapOuest(){
  .replace(/\\\\/g,"\\");
  }
 
+ /* TELEPHONES CLIQUABLES */
+ function telephones(h){
+ return h.replace(
+ /(\+33[\s.\-]?[1-9](?:[\s.\-]?\d{2}){4}|0[1-9](?:[\s.\-]?\d{2}){4})/g,
+ function(n){
+  const tel=n.replace(/[\s.\-]/g,"");
+  return '<a href="tel:'+tel+'">'+n+"</a>";
+ });
+ }
+
  function descHTML(e){
  let d=description(e);
  if(!d)return"";
+
  d=esc(d).replace(
  /^(SKIPPER\s*:.*)$/gmi,
  "<strong>$1</strong>"
  );
- return d.replace(/\n/g,"<br>");
+
+ d=d.replace(/\n/g,"<br>");
+
+ return telephones(d);
  }
 
  /* MOIS */
@@ -103,6 +117,7 @@ function installerCapOuest(){
  const l=typeof x.location==="string"
  ?x.location:x.location?.text||"";
 
+ /* LIEU -> GOOGLE MAPS */
  if(l){
  const maps="https://www.google.com/maps/search/?api=1&query="+
  encodeURIComponent(l);
@@ -175,22 +190,4 @@ function installerCapOuest(){
  a.target="_blank";
  a.rel="noopener noreferrer";
  a.innerHTML=
- '<span style="font-size:15px;margin-right:5px">▱</span>DOSSIERS';
-
- a.style.cssText=
- "position:absolute;"+
- "left:"+(liste.offsetLeft+liste.offsetWidth+8)+"px;"+
- "top:"+liste.offsetTop+"px;"+
- "height:"+liste.offsetHeight+"px;"+
- "box-sizing:border-box;padding:0 12px;"+
- "border:1px solid #0795d2;background:#fff;"+
- "color:#0795d2;font:bold 12px Arial,sans-serif;"+
- "text-decoration:none;display:flex;"+
- "align-items:center;justify-content:center;"+
- "white-space:nowrap;z-index:20";
-
- liste.parentElement.appendChild(a);
- }
-
- function appliquerAffichage(){
- titreCapOuest
+ '<span style="font-size:15px;margin-right:5px">▱</span
