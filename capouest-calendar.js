@@ -64,7 +64,7 @@
             const ical = ev.ical.replace(/\r?\n[ \t]/g, "");
 
             const match = ical.match(
-                /(?:^|\r?\n)DESCRIPTION(?:;[^:\r\n]*)?:([^\r\n]*(?:\r?\n[ \t][^\r\n]*)*)/i
+                /(?:^|\r?\n)DESCRIPTION(?:;[^:\r\n]*)?:([^\r\n]*)/i
             );
 
             if (!match) return "";
@@ -153,12 +153,11 @@
             return html;
         };
 
-        scheduler.updateView();
-
+        // Pas de scheduler.updateView()
         console.log("CAP OUEST : personnalisation installée");
     }
 
-    /* Installation différée validée précédemment */
+    // Installation différée
     setTimeout(installerCapOuest, 1500);
 
 })();
