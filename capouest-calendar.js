@@ -3,10 +3,14 @@
 "use strict";
 
 function installerCapOuest(){
+
  if(typeof scheduler==="undefined"||!scheduler.templates){
   console.error("CAP OUEST : Scheduler indisponible");
   return;
  }
+
+ if(window.capOuestInstalle)return;
+ window.capOuestInstalle=true;
 
  function esc(t){
   const d=document.createElement("div");
@@ -19,10 +23,16 @@ function installerCapOuest(){
    String(d.getMinutes()).padStart(2,"0");
  }
 
+ function normaliser(t){
+  return String(t||"")
+   .normalize("NFD")
+   .replace(/[\u0300-\u036f]/g,"")
+   .toLowerCase();
+ }
+
  function cats(e){
-  return(e.categories||[]).map(c=>String(c)
-   .normalize("NFD").replace(/[\u0300-\u036f]/g,"")
-   .toLowerCase());
+  const c=e.categories||[];
+  return (Array.isArray(c)?c:[c]).map(normaliser);
  }
 
  function emoji(e){
@@ -34,8 +44,14 @@ function installerCapOuest(){
  }
 
  function titre(e){
-  const x=emoji(e),t=esc(e.text||"");
+  const x=emoji(e);
+  const t=esc(e.text||"");
   return x?x+" "+t:t;
+ }
+
+ function lieu(e){
+  return typeof e.location==="string"
+   ?e.location:(e.location?.text||"");
  }
 
  function avecHeures(e){
@@ -47,10 +63,12 @@ function installerCapOuest(){
 
  function description(e){
   if(!e.ical)return"";
+
   const i=e.ical.replace(/\r?\n[ \t]/g,"");
   const m=i.match(
    /(?:^|\r?\n)DESCRIPTION(?:;[^:\r\n]*)?:([^\r\n]*)/i
   );
+
   if(!m)return"";
 
   return m[1]
@@ -66,11 +84,11 @@ function installerCapOuest(){
   if(!d)return"";
 
   const ligne=d.split(/\r?\n/).find(x=>
-   /^ÉQUIPAGE\s*:/i.test(x.trim())
+   /^equipage\s*:/i.test(normaliser(x.trim()))
   );
 
   return ligne
-   ?ligne.replace(/^ÉQUIPAGE\s*:\s*/i,"").trim()
+   ?ligne.replace(/^[^:]*:\s*/,"").trim()
    :"";
  }
 
@@ -104,10 +122,8 @@ function installerCapOuest(){
  scheduler.templates.agenda_text=function(s,e,x){
   const infos=[titre(x)];
 
-  const lieu=typeof x.location==="string"
-   ?x.location:(x.location?.text||"");
-
-  if(lieu)infos.push("📍 "+esc(lieu));
+  const l=lieu(x);
+  if(l)infos.push("📍 "+esc(l));
 
   const noms=equipage(x);
   if(noms)infos.push("👥 "+esc(noms));
@@ -117,6 +133,7 @@ function installerCapOuest(){
 
  scheduler.templates.agenda_day=function(d){
   const j=["Dim","Lun","Mar","Mer","Jeu","Ven","Sam"];
+
   return j[d.getDay()]+" "+
    String(d.getDate()).padStart(2,"0")+"/"+
    String(d.getMonth()+1).padStart(2,"0");
@@ -138,8 +155,7 @@ function installerCapOuest(){
     heure(x.end_date)+"<br>";
   }
 
-  const l=typeof x.location==="string"
-   ?x.location:x.location?.text||"";
+  const l=lieu(x);
 
   if(l){
    const maps=
@@ -170,9 +186,13 @@ function installerCapOuest(){
  /* JOURS COURTS */
  function joursCourts(){
   const j={
-   "Lundi":"Lun","Mardi":"Mar","Mercredi":"Mer",
-   "Jeudi":"Jeu","Vendredi":"Ven",
-   "Samedi":"Sam","Dimanche":"Dim"
+   "Lundi":"Lun",
+   "Mardi":"Mar",
+   "Mercredi":"Mer",
+   "Jeudi":"Jeu",
+   "Vendredi":"Ven",
+   "Samedi":"Sam",
+   "Dimanche":"Dim"
   };
 
   document.querySelectorAll(".dhx_scale_bar").forEach(e=>{
@@ -196,27 +216,40 @@ function installerCapOuest(){
   const a=document.querySelector(
    '.dhx_cal_tab[name="agenda_tab"]'
   );
-  if(a)a.textContent="LISTE";
+
+  if(a&&a.textContent!=="LISTE"){
+   a.textContent="LISTE";
+  }
  }
 
  /* DOSSIERS */
  function ajouterDossiers(){
-  if(document.getElementById("capouest-dossiers"))return;
-
   const liste=document.querySelector(
    '.dhx_cal_tab[name="agenda_tab"]'
   );
-  if(!liste)return;
 
-  const a=document.createElement("a");
-  a.id="capouest-dossiers";
-  a.href="https://capouest.girofle.cloud/s/p3sBSXWeX2CcgcT?path=/";
-  a.target="_blank";
-  a.rel="noopener noreferrer";
-  a.innerHTML=
-   '<span style="font-size:15px;margin-right:5px">▱</span>DOSSIERS';
+  if(!liste||!liste.parentElement)return;
 
-  a.style.cssText=
+  const parent=liste.parentElement;
+  let a=document.getElementById("capouest-dossiers");
+
+  if(!a){
+   a=document.createElement("a");
+   a.id="capouest-dossiers";
+   a.href=
+    "https://capouest.girofle.cloud/s/p3sBSXWeX2CcgcT?path=/";
+   a.target="_blank";
+   a.rel="noopener noreferrer";
+
+   a.innerHTML=
+    '<span style="font-size:15px;margin-right:5px">▱</span>DOSSIERS';
+  }
+
+  if(a.parentElement!==parent){
+   parent.appendChild(a);
+  }
+
+  const css=
    "position:absolute;"+
    "left:"+(liste.offsetLeft+liste.offsetWidth+8)+"px;"+
    "top:"+liste.offsetTop+"px;"+
@@ -228,97 +261,270 @@ function installerCapOuest(){
    "align-items:center;justify-content:center;"+
    "white-space:nowrap;z-index:20";
 
-  liste.parentElement.appendChild(a);
+  if(a.style.cssText!==css){
+   a.style.cssText=css;
+  }
  }
 
- /* REGROUPER LES SORTIES MULTIJOURS */
+ /* GESTION DES DATES */
+ function dateCourte(d){
+  return String(d.getDate()).padStart(2,"0")+"/"+
+   String(d.getMonth()+1).padStart(2,"0");
+ }
+
+ function finIncluse(e){
+  const d=new Date(e.end_date);
+  d.setDate(d.getDate()-1);
+  return d;
+ }
+
+ function estSortieMulti(e){
+  if(!e||!cats(e).includes("voyage"))return false;
+
+  if(!(e.start_date instanceof Date)||
+     !(e.end_date instanceof Date))return false;
+
+  if(!e.ical||
+     !/DTSTART;VALUE=DATE:/i.test(e.ical))return false;
+
+  return finIncluse(e)>e.start_date;
+ }
+
+ function cleDate(d){
+  return d.getFullYear()+"-"+
+   String(d.getMonth()+1).padStart(2,"0")+"-"+
+   String(d.getDate()).padStart(2,"0");
+ }
+
+ function clePeriode(e){
+  return cleDate(e.start_date)+"_"+
+   cleDate(finIncluse(e));
+ }
+
+ function libellePeriode(e){
+  return dateCourte(e.start_date)+
+   " → "+dateCourte(finIncluse(e));
+ }
+
+ /* REGROUPEMENT */
+ let regroupementEnCours=false;
+
  function regrouperSorties(){
-  const jours=[...document.querySelectorAll(
-   ".dhx_cal_agenda_day"
+  if(regroupementEnCours)return;
+
+  const data=document.querySelector(".dhx_cal_data");
+  if(!data)return;
+
+  const jours=[...data.querySelectorAll(
+   ".dhx_cal_agenda_day:not([data-capouest-groupe])"
   )];
 
   if(!jours.length)return;
 
+  const groupes=new Map();
   const vus=new Set();
 
-  function formatDate(d){
-   return String(d.getDate()).padStart(2,"0")+"/"+
-    String(d.getMonth()+1).padStart(2,"0");
-  }
-
+  /* Préparer les regroupements */
   jours.forEach(jour=>{
    const lignes=[...jour.querySelectorAll(
     ".dhx_cal_agenda_event_line[data-event-id]"
    )];
 
-   let periode="";
-
    lignes.forEach(ligne=>{
     const id=ligne.dataset.eventId;
-    const ev=scheduler.getEvent(id);
 
-    if(!ev||
-       !(ev.start_date instanceof Date)||
-       !(ev.end_date instanceof Date))return;
-
-    /* Uniquement les sorties sur plusieurs jours */
-    if(!cats(ev).includes("voyage"))return;
-
-    const fin=new Date(ev.end_date);
-    fin.setDate(fin.getDate()-1);
-
-    if(fin<=ev.start_date)return;
-
-    if(vus.has(id)){
-     ligne.style.display="none";
+    let ev;
+    try{
+     ev=scheduler.getEvent(id);
+    }catch(err){
      return;
     }
 
-    vus.add(id);
+    if(!estSortieMulti(ev))return;
 
-    periode=formatDate(ev.start_date)+
-     " → "+formatDate(fin);
+    const cle=clePeriode(ev);
+
+    if(!groupes.has(cle)){
+     groupes.set(cle,{
+      ev:ev,
+      elements:[]
+     });
+    }
+
+    if(!vus.has(id)){
+     vus.add(id);
+     groupes.get(cle).elements.push({
+      ligne:ligne,
+      jour:jour
+     });
+    }else{
+     ligne.dataset.capouestDoublon="1";
+    }
    });
+  });
 
-   const visibles=lignes.filter(l=>
-    l.style.display!=="none"
-   );
+  if(!groupes.size)return;
 
-   /* Ne masquer que les journées réellement vides */
-   if(lignes.length&&!visibles.length){
-    jour.style.display="none";
-    return;
-   }
+  regroupementEnCours=true;
 
-   /* Modifier la date seulement si la sortie est seule */
-   if(periode&&visibles.length===1){
+  try{
+
+   /* Créer les groupes par période */
+   groupes.forEach(groupe=>{
+    const elements=groupe.elements;
+    if(!elements.length)return;
+
+    const premier=elements[0];
+    const jour=premier.jour;
+    const parent=jour.parentElement;
+
+    if(!parent)return;
+
     const header=jour.querySelector(
      ".dhx_cal_agenda_day_header"
     );
-    if(header)header.textContent=periode;
-   }
-  });
+
+    const zone=jour.querySelector(
+     ".dhx_cal_agenda_day_events"
+    );
+
+    if(!header||!zone)return;
+
+    const nouveau=jour.cloneNode(false);
+    nouveau.removeAttribute("id");
+    nouveau.dataset.capouestGroupe="1";
+
+    const h=header.cloneNode(false);
+    h.textContent=libellePeriode(groupe.ev);
+
+    const z=zone.cloneNode(false);
+
+    elements.forEach(item=>{
+     z.appendChild(item.ligne);
+    });
+
+    nouveau.appendChild(h);
+    nouveau.appendChild(z);
+
+    parent.insertBefore(nouveau,jour);
+   });
+
+   /* Masquer les doublons */
+   jours.forEach(jour=>{
+    jour.querySelectorAll(
+     '[data-capouest-doublon="1"]'
+    ).forEach(ligne=>{
+     ligne.style.display="none";
+    });
+
+    const lignes=[...jour.querySelectorAll(
+     ".dhx_cal_agenda_event_line"
+    )];
+
+    if(lignes.length&&
+       lignes.every(l=>l.style.display==="none")){
+     jour.style.display="none";
+    }
+
+    if(!lignes.length){
+     jour.style.display="none";
+    }
+   });
+
+  }finally{
+   regroupementEnCours=false;
+  }
  }
 
+ /* APPLICATION DES PERSONNALISATIONS */
  function appliquerAffichage(){
   titreCapOuest();
   renommerListe();
   joursCourts();
   centrerJours();
   ajouterDossiers();
-
-  /* Attendre la génération des lignes Agenda */
-  setTimeout(regrouperSorties,150);
+  regrouperSorties();
  }
 
- appliquerAffichage();
+ /* ACTUALISATION DIFFERÉE */
+ let minuterie=null;
 
+ function planifierAffichage(){
+  clearTimeout(minuterie);
+
+  minuterie=setTimeout(function(){
+   appliquerAffichage();
+  },120);
+ }
+
+ /* PREMIER AFFICHAGE */
+ planifierAffichage();
+
+ /* CHANGEMENT DE VUE */
  scheduler.attachEvent("onViewChange",function(){
-  setTimeout(appliquerAffichage,100);
+  planifierAffichage();
   return true;
  });
 
- console.log("CAP OUEST : personnalisation installée");
+ /* OBSERVATION DES RENDUS */
+ const data=document.querySelector(".dhx_cal_data");
+
+ if(data){
+  const observer=new MutationObserver(function(mutations){
+   if(regroupementEnCours)return;
+
+   const nouveauRendu=mutations.some(m=>
+    [...m.addedNodes].some(n=>
+     n.nodeType===1 &&
+     (
+      n.matches?.(".dhx_cal_agenda_day")||
+      n.querySelector?.(".dhx_cal_agenda_day")
+     )
+    )
+   );
+
+   if(nouveauRendu){
+    planifierAffichage();
+   }
+  });
+
+  observer.observe(data,{
+   childList:true,
+   subtree:true
+  });
+ }
+
+ /* OBSERVATION NAVIGATION */
+ const container=document.querySelector(
+  ".dhx_cal_container"
+ );
+
+ if(container){
+  const navObserver=new MutationObserver(function(){
+   const liste=document.querySelector(
+    '.dhx_cal_tab[name="agenda_tab"]'
+   );
+
+   if(liste){
+    const b=document.getElementById(
+     "capouest-dossiers"
+    );
+
+    if(!b||b.parentElement!==liste.parentElement){
+     planifierAffichage();
+    }
+   }
+  });
+
+  navObserver.observe(container,{
+   childList:true,
+   subtree:true
+  });
+ }
+
+ console.log(
+  "CAP OUEST : personnalisation installée"
+ );
 }
 
 setTimeout(installerCapOuest,1500);
