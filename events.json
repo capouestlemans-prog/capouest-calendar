@@ -1,5 +1,341 @@
 [
   {
+    "id": "e2c678cc-7105-5af8-8070-f4198ce69ed7-2026-01-14T20:00:00+01:00",
+    "title": "Réunion Cap Ouest",
+    "start": "2026-01-14T20:00:00+01:00",
+    "end": "2026-01-14T22:00:00+01:00",
+    "allDay": false,
+    "category": "Réunion",
+    "extendedProps": {
+      "description": "",
+      "location": "Les Ardrières, Le Mans"
+    }
+  },
+  {
+    "id": "c00f4566-fdc5-5b09-b27f-c9a0d24a6f97-2026-01-17",
+    "title": "Sortie Astéria - complet",
+    "start": "2026-01-17",
+    "end": "2026-01-20",
+    "allDay": true,
+    "category": "Voyage",
+    "extendedProps": {
+      "description": "SKIPPER: Pascal (06 65 27 28 02)\nEQUIPAGE: Gérard / Jacques",
+      "location": "La Trinité"
+    }
+  },
+  {
+    "id": "01a343b3-e49c-5279-a1da-95d434977a6b-2026-02-11T20:00:00+01:00",
+    "title": "Réunion Cap Ouest",
+    "start": "2026-02-11T20:00:00+01:00",
+    "end": "2026-02-11T22:00:00+01:00",
+    "allDay": false,
+    "category": "Réunion",
+    "extendedProps": {
+      "description": "",
+      "location": "Les Ardrières, Le Mans"
+    }
+  },
+  {
+    "id": "fc7d95af-610d-535b-9a6a-e867e7976044-2026-02-13",
+    "title": "Sortie des Courageux Zappa - complet",
+    "start": "2026-02-13",
+    "end": "2026-02-15",
+    "allDay": true,
+    "category": "Voyage",
+    "extendedProps": {
+      "description": "SKIPPER: Henri (06 77 16 76 83)\nEQUIPAGE: Isabelle / Éric M. / Éric C. / Sylvain\n----\nSur 2 Jours",
+      "location": "Kernével"
+    }
+  },
+  {
+    "id": "e49c0652-6d37-50dd-b451-9577ed189e75-2026-02-26",
+    "title": "Sortie Astéria - reste 1 place",
+    "start": "2026-02-26",
+    "end": "2026-03-01",
+    "allDay": true,
+    "category": "Voyage",
+    "extendedProps": {
+      "description": "SKIPPER: Pascal (06 65 27 28 02)\nEQUIPAGE: Aymeric / Jean-Luc\n----\nSur 3 Jours",
+      "location": "La Trinité"
+    }
+  },
+  {
+    "id": "88357d0d-376c-5b7e-b2ec-6ba1ce99b6d0-2026-02-28",
+    "title": "Sortie Moana - reste 2 places",
+    "start": "2026-02-28",
+    "end": "2026-03-02",
+    "allDay": true,
+    "category": "Voyage",
+    "extendedProps": {
+      "description": "SKIPPER: Marc (06 22 43 58 06)\nEQUIPAGE: Nicolas / Yves / Laurent D.\n----\nSur 2 Jours\nRetour à la Trinité",
+      "location": "Le Crouesty"
+    }
+  },
+  {
+    "id": "908f396a-8561-5353-bc62-db2be3ed9f33-2026-03-11T20:00:00+01:00",
+    "title": "Réunion Cap Ouest",
+    "start": "2026-03-11T20:00:00+01:00",
+    "end": "2026-03-11T22:00:00+01:00",
+    "allDay": false,
+    "category": "Réunion",
+    "extendedProps": {
+      "description": "",
+      "location": "Les Ardrières, Le Mans"
+    }
+  },
+  {
+    "id": "0c47d35c-78d6-5922-ab64-c176f675d706-2026-03-18",
+    "title": "Sortie Astéria - reste 1 place",
+    "start": "2026-03-18",
+    "end": "2026-03-23",
+    "allDay": true,
+    "category": "Voyage",
+    "extendedProps": {
+      "description": "SKIPPER: Pascal (06 65 27 28 02)\nEQUIPAGE: Gérard / Yves\n----\nSur 4 Jours",
+      "location": "Le Crouesty"
+    }
+  },
+  {
+    "id": "4cd31cf0-533f-5a4f-9f27-6247f63a2a93-2026-04-03",
+    "title": "Sortie Moana - reste 2 places",
+    "start": "2026-04-03",
+    "end": "2026-04-07",
+    "allDay": true,
+    "category": "Voyage",
+    "extendedProps": {
+      "description": "SKIPPER: Marc (06 22 43 58 06)\nEQUIPAGE: Patricia F. / Vincent / Dorothée\n----\nSur 4 Jours",
+      "location": "La Trinité"
+    }
+  },
+  {
+    "id": "45fd4e59-b3b1-58f7-bb1c-cc5887f1159d-2026-04-03",
+    "title": "Sortie Frère Coyote - reste 1 place",
+    "start": "2026-04-03",
+    "end": "2026-04-07",
+    "allDay": true,
+    "category": "Voyage",
+    "extendedProps": {
+      "description": "SKIPPER: Alain\nEQUIPAGE: Hélène / Laurent D. / Jacques\n----\nSur 4 Jours",
+      "location": "Le Crouesty"
+    }
+  },
+  {
+    "id": "25b9dd58-0766-5f99-91b3-8753ce245927-2026-04-08T20:00:00+02:00",
+    "title": "Réunion Cap Ouest",
+    "start": "2026-04-08T20:00:00+02:00",
+    "end": "2026-04-08T22:00:00+02:00",
+    "allDay": false,
+    "category": "Réunion",
+    "extendedProps": {
+      "description": "",
+      "location": "Les Ardrières, Le Mans"
+    }
+  },
+  {
+    "id": "d21d19db-ce48-5c77-b9f8-1da44f8102d8-2026-04-20",
+    "title": "Sortie Pouic - complet",
+    "start": "2026-04-20",
+    "end": "2026-04-27",
+    "allDay": true,
+    "category": "Voyage",
+    "extendedProps": {
+      "description": "SKIPPER: Julien\nEQUIPAGE: Marc / Jean-Luc / Christelle\n----\nDe 3 à 5 jours en fonction des équipiers",
+      "location": "Paimpol"
+    }
+  },
+  {
+    "id": "703b927d-5e7f-574a-aabe-0c52df1457d8-2026-05-13T20:00:00+02:00",
+    "title": "Réunion Cap Ouest",
+    "start": "2026-05-13T20:00:00+02:00",
+    "end": "2026-05-13T22:00:00+02:00",
+    "allDay": false,
+    "category": "Réunion",
+    "extendedProps": {
+      "description": "",
+      "location": "Les Ardrières, Le Mans"
+    }
+  },
+  {
+    "id": "4ff12529-88e7-5e72-a4f4-c9bcb9d2e79c-2026-06-10T20:00:00+02:00",
+    "title": "Réunion Cap Ouest",
+    "start": "2026-06-10T20:00:00+02:00",
+    "end": "2026-06-10T22:00:00+02:00",
+    "allDay": false,
+    "category": "Réunion",
+    "extendedProps": {
+      "description": "",
+      "location": "Les Ardrières, Le Mans"
+    }
+  },
+  {
+    "id": "4f11a8a6-f570-5a88-992f-d2d0bfbbcd4f-2026-06-15",
+    "title": "Sortie Moana - reste 2 places",
+    "start": "2026-06-15",
+    "end": "2026-06-20",
+    "allDay": true,
+    "category": "Voyage",
+    "extendedProps": {
+      "description": "SKIPPER: Marc (06 22 43 58 06)\nEQUIPAGE: Marie / Alain E.\n----\nSur 4 Jours\nDépart le 15 à midi, retour le 19 au matin",
+      "location": "La Trinité"
+    }
+  },
+  {
+    "id": "f8395a05-fe25-5cfc-aee8-801807a91c1d-2026-06-20",
+    "title": "Sortie Pouic",
+    "start": "2026-06-20",
+    "end": "2026-06-23",
+    "allDay": true,
+    "category": "Voyage",
+    "extendedProps": {
+      "description": "SKIPPER: Julien\nEQUIPAGE: Vincent / Dorothée\n----\nDates : 20-21 ou 22/06",
+      "location": "Paimpol"
+    }
+  },
+  {
+    "id": "bcac20d8-793f-5e10-bb1d-3e41bad1c6a4-2026-07-08",
+    "title": "Sortie Frère Coyote",
+    "start": "2026-07-08",
+    "end": "2026-07-11",
+    "allDay": true,
+    "category": "Voyage",
+    "extendedProps": {
+      "description": "SKIPPER: Alain\nEQUIPAGE: \n----\nDates : 8-10 … (à confirmer)",
+      "location": "Le Crouesty"
+    }
+  },
+  {
+    "id": "8c6a5f70-ff95-53bc-b0a7-b8f51dc44049-2026-07-08T20:00:00+02:00",
+    "title": "Réunion Cap Ouest",
+    "start": "2026-07-08T20:00:00+02:00",
+    "end": "2026-07-08T22:00:00+02:00",
+    "allDay": false,
+    "category": "Réunion",
+    "extendedProps": {
+      "description": "",
+      "location": "Les Ardrières, Le Mans"
+    }
+  },
+  {
+    "id": "bd2a4b1d-b072-5db8-93f4-5e17868e601f-2026-07-11",
+    "title": "Sortie Moana",
+    "start": "2026-07-11",
+    "end": "2026-07-13",
+    "allDay": true,
+    "category": "Voyage",
+    "extendedProps": {
+      "description": "SKIPPER: Marc (06 22 43 58 06)\nEQUIPAGE: Christelle / Patricia F. / Yves / Claire\n----\nDates : 11-12 voire 13-14",
+      "location": "La Trinité"
+    }
+  },
+  {
+    "id": "d1619d87-a206-5ca3-844b-f5237a489e97-2026-07-27",
+    "title": "Sortie Astéria - complet",
+    "start": "2026-07-27",
+    "end": "2026-08-01",
+    "allDay": true,
+    "category": "Voyage",
+    "extendedProps": {
+      "description": "SKIPPER: Pascal (06 65 27 28 02)\nEQUIPAGE: Marc / Gérard / Yves",
+      "location": "La Roche-Bernard"
+    }
+  },
+  {
+    "id": "10e6b290-3d52-5835-9186-8ad0fd52807f-2026-09-25",
+    "title": "Sortie Escadre Zappa - reste 2 places",
+    "start": "2026-09-25",
+    "end": "2026-09-29",
+    "allDay": true,
+    "category": "Voyage",
+    "extendedProps": {
+      "description": "SKIPPER: Henri (06 77 16 76 83)\nEQUIPAGE: Laurent D. / Amie de Laurent / Jacques / Isabelle / Sylvain / Egan\n----\nPossible du 25 au 27 sept",
+      "location": "Kernével"
+    }
+  },
+  {
+    "id": "9c06ab21-dd2a-54aa-a270-14f9ac39d7bf-2026-09-25",
+    "title": "Sortie Escadre Astéria",
+    "start": "2026-09-25",
+    "end": "2026-09-29",
+    "allDay": true,
+    "category": "Voyage",
+    "extendedProps": {
+      "description": "SKIPPER: Pascal (06 65 27 28 02)\nEQUIPAGE: Gérard / Jean-Luc / Aymeric\n----\nPossible du 25 au 28 sept",
+      "location": "La Roche-Bernard"
+    }
+  },
+  {
+    "id": "40f05eea-42f5-5ad6-badf-feb39b32c420-2026-09-26",
+    "title": "Sortie Escadre Moana - complet",
+    "start": "2026-09-26",
+    "end": "2026-09-28",
+    "allDay": true,
+    "category": "Voyage",
+    "extendedProps": {
+      "description": "SKIPPER: Marc (06 22 43 58 06)\nEQUIPAGE: Patricia F. / Marie / Alain E. / Gérard / Marie / Christelle",
+      "location": "Le Crouesty"
+    }
+  },
+  {
+    "id": "e86ae61e-7f17-5362-956e-6faf6e1a380c-2026-09-26",
+    "title": "Sortie Escadre Lazuli",
+    "start": "2026-09-26",
+    "end": "2026-09-28",
+    "allDay": true,
+    "category": "Voyage",
+    "extendedProps": {
+      "description": "SKIPPER: Thierry (07 69 81 09 87)\nEQUIPAGE: ",
+      "location": "Le Crouesty"
+    }
+  },
+  {
+    "id": "81e417fb-025b-5410-a506-f8df0b8f4b7f-2026-09-26",
+    "title": "Sortie Escadre Frère Coyote",
+    "start": "2026-09-26",
+    "end": "2026-09-28",
+    "allDay": true,
+    "category": "Voyage",
+    "extendedProps": {
+      "description": "SKIPPER: Alain\nEQUIPAGE: Hélène / Ivan / Dahbia / Benoit\n----\nPossible du 25 au 28 sept",
+      "location": "Le Crouesty"
+    }
+  },
+  {
+    "id": "0af853ee-caf1-5490-8a89-4e635cff8ffa-2026-10-03",
+    "title": "Sortie Nisyros",
+    "start": "2026-10-03",
+    "end": "2026-10-05",
+    "allDay": true,
+    "category": "Voyage",
+    "extendedProps": {
+      "description": "SKIPPER: Christophe (06.33.60.04.79)\nEQUIPAGE: Dominique B.",
+      "location": "La Trinité"
+    }
+  },
+  {
+    "id": "f5ac307a-e4f9-5f2c-a52b-a132700d5a32-2026-11-02",
+    "title": "Sortie Astéria - reste 2 places",
+    "start": "2026-11-02",
+    "end": "2026-11-07",
+    "allDay": true,
+    "category": "Voyage",
+    "extendedProps": {
+      "description": "SKIPPER: Pascal (06 65 27 28 02)\nEQUIPAGE: Aymeric\n----\nArrivée des équipiers par leur propre moyen. Covoiturage retour possible vers le Mans",
+      "location": "Le Crouesty"
+    }
+  },
+  {
+    "id": "ec6a2c32-4496-5c53-8876-05b3e16e8adc-2026-11-04T20:00:00+01:00",
+    "title": "Réunion Cap Ouest",
+    "start": "2026-11-04T20:00:00+01:00",
+    "end": "2026-11-04T22:00:00+01:00",
+    "allDay": false,
+    "category": "Réunion",
+    "extendedProps": {
+      "description": "",
+      "location": "Les Ardrières, Le Mans"
+    }
+  },
+  {
     "id": "7abfe4d2-53a8-4aaa-bb7b-9c43aaaa5dc6-2026-12-09T19:30:00+01:00",
     "title": "AG Cap Ouest",
     "start": "2026-12-09T19:30:00+01:00",
