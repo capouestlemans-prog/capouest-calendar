@@ -43,6 +43,16 @@
  .print-page.quarter .print-day{margin-bottom:.3mm}
  .print-page.quarter .print-event{font-size:5.8pt;line-height:1.08;padding:.4mm;margin-bottom:.3mm}
  .print-page.quarter .print-foot{font-size:7pt;margin-top:1mm}
+ /* Occuper la hauteur utile tout en conservant les sauts de page existants. */
+ .print-page{height:185mm;display:flex;flex-direction:column}
+ .print-heading{flex:0 0 auto}
+ .print-month{flex:1 1 0;min-height:0;display:flex;flex-direction:column}
+ .print-month h3{flex:0 0 auto}
+ .print-grid{flex:1 1 auto;height:100%}
+ .print-grid tbody tr{height:16.666%}
+ .print-foot{flex:0 0 auto}
+ .print-page.quarter .print-month{flex:1 1 0;min-height:0}
+ .print-page.quarter .print-grid tbody tr{height:16.666%}
 }
 </style></head><body>
 <header><a class="brand" href="https://www.facebook.com/CapOuestLeMans" target="_blank" rel="noopener noreferrer"><img src="logo-capouest.png" alt="Logo CAP OUEST" onerror="this.style.display='none'"><span>CAP OUEST</span></a><nav class="links" aria-label="Liens CAP OUEST"><a href="https://capouest.girofle.cloud/" target="_blank" rel="noopener noreferrer">📁 Dossier Adhérents</a><button id="info" type="button">ℹ️ Infos</button><a href="mailto:capouestlemans@gmail.com">✉️ Contact</a><a href="https://www.helloasso.com/associations/cap-ouest/adhesions/cap-ouest-le-mans-adhesion-2027" target="_blank" rel="noopener noreferrer">🎫 Adhésion</a></nav></header>
