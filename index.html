@@ -24,6 +24,23 @@
  .list-row .range{flex-basis:310px}
 }
 
+/* En-tête PC : logo double taille, titre aligné à gauche. */
+@media screen and (min-width:701px){
+ header{padding:12px 22px;min-height:205px;align-items:flex-start}
+ header .brand{margin:0;gap:16px;justify-content:flex-start;align-items:center;flex-shrink:0}
+ header .brand img{width:220px;max-height:180px;height:auto;object-fit:contain}
+ header .brand span{font-size:34px}
+ header .links{margin-left:auto;justify-content:flex-end}
+}
+/* Fenêtres de détail adaptées aux grands écrans, sans toucher au mobile. */
+@media screen and (min-width:701px){
+ #details,#dayDialog,#infoDialog{width:min(860px,82vw);max-width:82vw;max-height:85vh;padding:clamp(24px,2.4vw,38px);font-size:clamp(18px,1.3vw,23px);line-height:1.5}
+ #details h2,#dayDialog h2,#infoDialog h2{font-size:clamp(27px,2.1vw,38px);line-height:1.2;color:#075296;margin:0 0 20px}
+ #details p{margin:12px 0;font-size:inherit}
+ #details .desc,#infoDialog .desc{font-size:inherit;line-height:1.5}
+ #details .actions button,#dayDialog .actions button,#infoDialog .actions button{font-size:clamp(17px,1.2vw,21px);padding:12px 18px}
+ #dayDialog .day-event{font-size:clamp(18px,1.3vw,23px);padding:13px 8px}
+}
 /* Navigation mois : flèches uniquement, aucune modification des calendriers. */
 .month-title{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .month-arrow{background:#ffffff24;border:1px solid #ffffff77;border-radius:6px;color:white;font:bold 25px Arial;min-width:35px;min-height:32px;cursor:pointer;line-height:1}
