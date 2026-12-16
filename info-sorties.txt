@@ -1,11 +1,13 @@
 Tarif des sorties : 39 € par jour de navigation
+
 Capacité des navires :
-  Moana 6/8 places
-  Béneze 6/8 Places
-  Zappa 6/8 places
-  Frère Coyote 5 places
-  Nisyros 4 places 
-  Lazuli 5 places
-  Astéria 4 places
-  Grand Large 6 places
-  Pouic 5  4/5 places                                                                                                                                                                                                                                                                                                                  
+ - Astéria 4 places
+ - Béneze 6/8 Places
+ - Grand Large 6 places
+ - Frère Coyote 5 places
+ - Lazuli 5 places
+ - Moana 6/8 places
+ - Nisyros 4 places 
+ - Pouic 5  4/5 places 
+ - Zappa 6/8 places                                                                                                                                                                                                                                                                                                                 
+
