@@ -8,6 +8,22 @@
 
 
 
+
+/* Affichage PC élargi pour projection ; mobile et impression inchangés. */
+@media screen and (min-width:701px){
+ main{max-width:none;width:calc(100% - 20px);padding:12px 0}
+ .month h2{font-size:clamp(30px,2.5vw,44px);padding:18px 24px}
+ .weekday{font-size:clamp(18px,1.35vw,24px);padding:12px 0}
+ .week-day{font-size:clamp(18px,1.35vw,24px);padding:10px}
+ .span-event{font-size:clamp(17px,1.25vw,23px);padding:7px 10px;line-height:26px}
+ .more-event{font-size:14px}
+ .tabs button{font-size:18px;padding:12px 26px}
+ .version{font-size:15px}
+ #printButton{font-size:16px;padding:11px 16px}
+ .list-row{font-size:18px;padding:16px}
+ .list-row .range{flex-basis:310px}
+}
+
 /* Navigation mois : flèches uniquement, aucune modification des calendriers. */
 .month-title{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .month-arrow{background:#ffffff24;border:1px solid #ffffff77;border-radius:6px;color:white;font:bold 25px Arial;min-width:35px;min-height:32px;cursor:pointer;line-height:1}
@@ -116,20 +132,20 @@ function showDay(date,items,endDate=date){$('dayTitle').textContent='Événement
 $('closeDay').onclick=()=>$('dayDialog').close();
 function renderMonths(){
  const host=$('months');host.replaceChildren();
- const total=mobile()?1:monthDifference(startMonth,lastMonth)+1;
+ const total=1;
  for(let n=0;n<total;n++){
-  const m=addMonths(startMonth,mobile()?currentMonth:n);
+  const m=addMonths(startMonth,currentMonth);
   const box=el('section','month');
   const title=el('h2','month-title');
-  const index=mobile()?currentMonth:n;
+  const index=currentMonth;
   const maxIndex=monthDifference(startMonth,lastMonth);
   const previous=el('button','month-arrow','‹'),next=el('button','month-arrow','›');
   previous.type=next.type='button';
   previous.disabled=index===0;next.disabled=index===maxIndex;
   previous.setAttribute('aria-label','Mois précédent');next.setAttribute('aria-label','Mois suivant');
   function navigateMonth(delta){
-   if(mobile()){currentMonth=Math.max(0,Math.min(maxIndex,currentMonth+delta));renderMonths()}
-   else {const target=host.children[index+delta];if(target)target.scrollIntoView({behavior:'smooth',block:'start'})}
+   currentMonth=Math.max(0,Math.min(maxIndex,currentMonth+delta));
+   renderMonths();
   }
   previous.onclick=()=>navigateMonth(-1);next.onclick=()=>navigateMonth(1);
   title.append(previous,el('span','',m.toLocaleDateString('fr-FR',{month:'long',year:'numeric'}).replace(/^./,c=>c.toUpperCase())),next);
@@ -148,13 +164,13 @@ function renderMonths(){
   const compact=portrait();let rowHeight=0;
   if(compact){const top=box.getBoundingClientRect().top,heading=box.querySelector('h2').getBoundingClientRect().height,weekdayHeight=head.getBoundingClientRect().height,viewport=window.visualViewport?.height||window.innerHeight;const remaining=Math.max(190,viewport-Math.max(0,top)-heading-weekdayHeight-12);rowHeight=Math.max(67,Math.floor(remaining/weeks))}
   for(const {week,first,spans,lanes} of rows){
-   const step=compact?19:29,base=compact?23:32,height=compact?rowHeight:Math.max(100,42+lanes*29);
+   const step=compact?19:48,base=compact?23:50,height=compact?rowHeight:Math.max(145,62+lanes*48);
    week.style.height=height+'px';week.style.minHeight='0';
    const capacity=compact?Math.max(2,Math.floor((height-base-3)/step)):Infinity;
    const visible=spans.filter(v=>v.lane<capacity),hidden=spans.filter(v=>v.lane>=capacity);
    const needsMore=new Set();for(let d=0;d<7;d++)if(hidden.some(v=>v.col<=d&&d<v.col+v.len))needsMore.add(d);
    const blocked=(v,d)=>needsMore.has(d)&&v.lane===capacity-1;
-   for(const v of visible){let start=-1;for(let d=v.col;d<=v.col+v.len;d++){const allowed=d<v.col+v.len&&!blocked(v,d);if(allowed&&start<0)start=d;if(!allowed&&start>=0){const len=d-start,btn=el('button','span-event',label(v.e));btn.type='button';btn.style.background=colors[v.e.category]||'#416C85';btn.style.left=`calc(${start} * 100% / 7 + 3px)`;btn.style.width=`calc(${len} * 100% / 7 - 6px)`;btn.style.top=(base+v.lane*step)+'px';btn.style.height=(compact?17:24)+'px';btn.onclick=()=>show(v.e);week.append(btn);start=-1}}}
+   for(const v of visible){let start=-1;for(let d=v.col;d<=v.col+v.len;d++){const allowed=d<v.col+v.len&&!blocked(v,d);if(allowed&&start<0)start=d;if(!allowed&&start>=0){const len=d-start,btn=el('button','span-event',label(v.e));btn.type='button';btn.style.background=colors[v.e.category]||'#416C85';btn.style.left=`calc(${start} * 100% / 7 + 3px)`;btn.style.width=`calc(${len} * 100% / 7 - 6px)`;btn.style.top=(base+v.lane*step)+'px';btn.style.height=(compact?17:40)+'px';btn.onclick=()=>show(v.e);week.append(btn);start=-1}}}
    const groups=[];
    for(let d=0;d<7;d++){const dayEvents=spans.filter(v=>v.col<=d&&d<v.col+v.len),unseen=dayEvents.filter(v=>v.lane>=capacity||blocked(v,d));if(!unseen.length)continue;const key=unseen.map(v=>spans.indexOf(v)).sort((a,b)=>a-b).join(','),prev=groups[groups.length-1];if(prev&&prev.end===d-1&&prev.key===key){prev.end=d;continue}groups.push({start:d,end:d,key,unseen})}
    for(const g of groups){const from=addDays(first,g.start),to=addDays(first,g.end),items=[...new Set(spans.filter(v=>v.col<=g.end&&v.col+v.len-1>=g.start).map(v=>v.e))];const more=el('button','more-event','+'+g.unseen.length);more.type='button';more.title='Voir les événements du '+fmt(from)+(g.end>g.start?' au '+fmt(to):'');more.setAttribute('aria-label',more.title);more.style.left=`calc(${g.start} * 100% / 7 + 2px)`;more.style.width=`calc(${g.end-g.start+1} * 100% / 7 - 4px)`;more.style.top=(base+(capacity-1)*step)+'px';more.style.height='17px';more.onclick=()=>showDay(from,items,to);week.append(more)}
@@ -176,7 +192,7 @@ function fold(s){const bytes=new TextEncoder();let out='',line='';for(const ch o
 function downloadIcs(e){const all=!!e.allDay,begin=all?'DTSTART;VALUE=DATE:'+compactDate(e.start):'DTSTART:'+stamp(parse(e.start));const finish=all?'DTEND;VALUE=DATE:'+compactDate(e.end||addDays(parse(e.start),1).toISOString()):'DTEND:'+stamp(parse(e.end||e.start));const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//CAP OUEST//Planning//FR','BEGIN:VEVENT','UID:'+escapeIcs(e.id||'capouest-'+e.start),'DTSTAMP:'+stamp(new Date()),begin,finish,'SUMMARY:'+escapeIcs(e.title),'DESCRIPTION:'+escapeIcs(e.extendedProps?.description),'LOCATION:'+escapeIcs(e.extendedProps?.location),'END:VEVENT','END:VCALENDAR'];const blob=new Blob([lines.map(fold).join('\r\n')+'\r\n'],{type:'text/calendar;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='capouest-evenement.ics';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000)}
 $('addCalendar').onclick=()=>{if(selected)downloadIcs(selected)};
 function displayVersion(value){const d=new Date(value);if(!Number.isFinite(d.getTime()))return false;const parts=new Intl.DateTimeFormat('fr-FR',{timeZone:'Europe/Paris',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(d),get=t=>parts.find(p=>p.type===t)?.value||'';$('versionDate').textContent=`Version du ${get('day')}/${get('month')} à ${get('hour')}h${get('minute')}`;return true}
-async function load(){try{const r=await fetch('events.json?ts='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);const data=await r.json();if(!Array.isArray(data))throw Error('Format JSON incorrect');events=data;updateMonthRange();renderMonths();renderList();if(!mobile()){requestAnimationFrame(()=>{const target=$('months').children[currentMonth];if(target)target.scrollIntoView({block:'start',behavior:'instant'})})}try{const meta=await fetch('sync-meta.json?ts='+Date.now(),{cache:'no-store'});if(meta.ok){const obj=await meta.json();if(obj.lastSync&&displayVersion(obj.lastSync))return}}catch(_){}const modified=r.headers.get('Last-Modified');if(modified)displayVersion(modified)}catch(e){$('message').textContent='Événements indisponibles : '+e.message;renderMonths()}}
+async function load(){try{const r=await fetch('events.json?ts='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);const data=await r.json();if(!Array.isArray(data))throw Error('Format JSON incorrect');events=data;updateMonthRange();renderMonths();renderList();try{const meta=await fetch('sync-meta.json?ts='+Date.now(),{cache:'no-store'});if(meta.ok){const obj=await meta.json();if(obj.lastSync&&displayVersion(obj.lastSync))return}}catch(_){}const modified=r.headers.get('Last-Modified');if(modified)displayVersion(modified)}catch(e){$('message').textContent='Événements indisponibles : '+e.message;renderMonths()}}
 
 // Impression des 12 mois à partir du mois courant, indépendante de la navigation.
 function printMonth(m,compact){
