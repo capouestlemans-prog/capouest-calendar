@@ -1,0 +1,134 @@
+[
+  {
+    "id": "7abfe4d2-53a8-4aaa-bb7b-9c43aaaa5dc6-2026-12-09T19:30:00+01:00",
+    "title": "AG Cap Ouest",
+    "start": "2026-12-09T19:30:00+01:00",
+    "end": "2026-12-09T22:00:00+01:00",
+    "allDay": false,
+    "category": "Réunion",
+    "extendedProps": {
+      "description": "",
+      "location": "La Gémerie"
+    }
+  },
+  {
+    "id": "98078c7d-e418-5184-90cf-21cf266f9404-2026-12-12",
+    "title": "Sortie Moana - complet",
+    "start": "2026-12-12",
+    "end": "2026-12-14",
+    "allDay": true,
+    "category": "Voyage",
+    "extendedProps": {
+      "description": "SKIPPER: Marc (06 22 43 58 06)\nÉQUIPAGE : Jacques, Patricia F., Ivan, Mariane, Fred, Julien",
+      "location": "Le Crouesty"
+    }
+  },
+  {
+    "id": "076987f8-fbba-58e8-b7b4-3fae96d859af-2026-12-14",
+    "title": "Sortie Astéria - complet",
+    "start": "2026-12-14",
+    "end": "2026-12-18",
+    "allDay": true,
+    "category": "Voyage",
+    "extendedProps": {
+      "description": "SKIPPER: Pascal (06 65 27 28 02)\nÉQUIPAGE : Gérard, Patrick Fortier",
+      "location": "Le Crouesty"
+    }
+  },
+  {
+    "id": "7ca7c000-2c71-4fee-bb2d-0fda2f8843d1-2027-01-13T19:30:00+01:00",
+    "title": "Réunion Cap Ouest",
+    "start": "2027-01-13T19:30:00+01:00",
+    "end": "2027-01-13T20:30:00+01:00",
+    "allDay": false,
+    "category": "Réunion",
+    "extendedProps": {
+      "description": "",
+      "location": "Les ardrières, Le Mans"
+    }
+  },
+  {
+    "id": "abaad045-1a33-4b80-9c9e-626bcd733055-2027-01-22",
+    "title": "Zappa - reste 4 places",
+    "start": "2027-01-22",
+    "end": "2027-01-25",
+    "allDay": true,
+    "category": "Voyage",
+    "extendedProps": {
+      "description": "SKIPPER: Henri (06 77 16 76 83)\nÉQUIPAGE : Julien / Jacques\n----\nPrévoir un cadeau",
+      "location": "Kernével"
+    }
+  },
+  {
+    "id": "c73ae9c4-73ed-4b2e-8be4-b3b61f1a3e2e-2027-01-23",
+    "title": "Astéria - reste 1 place",
+    "start": "2027-01-23",
+    "end": "2027-01-25",
+    "allDay": true,
+    "category": "Voyage",
+    "extendedProps": {
+      "description": "SKIPPER: Pascal (06 65 27 28 02)\nÉQUIPAGE :  Gérard, Jean-Luc\n---\nPrévoir un cadeau",
+      "location": "Le Crouesty"
+    }
+  },
+  {
+    "id": "182ecd35-d620-4fce-9a41-069b6278a0ad-2027-01-23",
+    "title": "Moana - Complet",
+    "start": "2027-01-23",
+    "end": "2027-01-25",
+    "allDay": true,
+    "category": "Voyage",
+    "extendedProps": {
+      "description": "SKIPPER: Marc (06 22 43 58 06)\nÉQUIPAGE : Marc, Christelle, Christine, Claire, Sylvain, Ivan , Dahbia\n----\nPrévoir un cadeau",
+      "location": "Le Crouesty"
+    }
+  },
+  {
+    "id": "ab78469e-31e6-4bae-a856-f821740fc0c1-2027-01-23",
+    "title": "Lazuli- reste 3 places",
+    "start": "2027-01-23",
+    "end": "2027-01-25",
+    "allDay": true,
+    "category": "Voyage",
+    "extendedProps": {
+      "description": "SKIPPER: Thierry (07 69 81 09 87)\nÉQUIPAGE :\n----\nRendez-vous la veille pour ceux qui peuvent.\nRetour dimanche après-midi.\nPrévoir un cadeau",
+      "location": "Le Crouesty"
+    }
+  },
+  {
+    "id": "15c2f4be-dc1c-413c-982b-b3086c5ad3ff-2027-01-23",
+    "title": "Nisyros- reste 1 place",
+    "start": "2027-01-23",
+    "end": "2027-01-25",
+    "allDay": true,
+    "category": "Voyage",
+    "extendedProps": {
+      "description": "SKIPPER: Christophe (06.33.60.04.79)\nÉQUIPAGE : Arnaud, Aymeric\n----\nPrévoir un cadeau",
+      "location": "La Trinité sur Mer"
+    }
+  },
+  {
+    "id": "db38307d-72e8-415c-aecb-e908a4c5c990-2027-02-10T19:30:00+01:00",
+    "title": "Réunion Cap Ouest",
+    "start": "2027-02-10T19:30:00+01:00",
+    "end": "2027-02-10T20:30:00+01:00",
+    "allDay": false,
+    "category": "Réunion",
+    "extendedProps": {
+      "description": "",
+      "location": "Les ardrières, Le Mans"
+    }
+  },
+  {
+    "id": "cb700035-f910-4d77-b3a4-f6298508374f-2027-03-10T19:30:00+01:00",
+    "title": "Réunion Cap Ouest",
+    "start": "2027-03-10T19:30:00+01:00",
+    "end": "2027-03-10T20:30:00+01:00",
+    "allDay": false,
+    "category": "Réunion",
+    "extendedProps": {
+      "description": "",
+      "location": "Les ardrières, Le Mans"
+    }
+  }
+]
