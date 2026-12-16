@@ -393,23 +393,35 @@ window.visualViewport?.addEventListener('resize',()=>{
  if(view==='month'&&portrait())renderMonths();
 });
 
-function linkPhones(target,text){
- target.replaceChildren();
-const pattern=/(?:\+33[\s.\-\u00a0]*(?:\(0\)[\s.\-\u00a0]*)?|(?<![\d+])0)[1-9](?:[\s.\-\u00a0]*\d{2}){4}(?!\d)/g;
- let pos=0;
- for(const match of text.matchAll(pattern)){
-  const index=match.index,raw=match[0];
-  if(index>0&&/[\d+]/.test(text[index-1]))continue;
-  target.append(document.createTextNode(text.slice(pos,index)));
-  const digits=raw.replace(/[^\d+]/g,'');
-  const normalized=digits.startsWith('+33')?'+33'+digits.slice(3).replace(/^0/,''):digits;
-  const a=document.createElement('a');
-  a.href='tel:'+normalized;
-  a.textContent=raw;
-  target.append(a);
-  pos=index+raw.length;
- }
- target.append(document.createTextNode(text.slice(pos)));
+function linkPhones(target, text) {
+  target.replaceChildren();
+
+  const pattern = /(?:\+33[\s.\-\u00a0]*(?:\(0\)[\s.\-\u00a0]*)?|(?<![\d+])0)[1-9](?:[\s.\-\u00a0]*\d{2}){4}(?!\d)/g;
+
+  let pos = 0;
+
+  for (const match of text.matchAll(pattern)) {
+    const index = match.index;
+    const raw = match[0];
+
+    if (index > 0 && /[\d+]/.test(text[index - 1])) continue;
+
+    target.append(document.createTextNode(text.slice(pos, index)));
+
+    const digits = raw.replace(/[^\d+]/g, '');
+    const normalized = digits.startsWith('+33')
+      ? '+33' + digits.slice(3).replace(/^0/, '')
+      : digits;
+
+    const a = document.createElement('a');
+    a.href = 'tel:' + normalized;
+    a.textContent = raw;
+
+    target.append(a);
+    pos = index + raw.length;
+  }
+
+  target.append(document.createTextNode(text.slice(pos)));
 }
 
 function show(e){
