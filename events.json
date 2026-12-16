@@ -108,7 +108,7 @@
     }
   },
   {
-    "id": "db38307d-72e8-415c-aecb-e908a4c5c990-2027-02-10T19:30:00+01:00",
+    "id": "7ca7c000-2c71-4fee-bb2d-0fda2f8843d1-2027-02-10T19:30:00+01:00",
     "title": "Réunion Cap Ouest",
     "start": "2027-02-10T19:30:00+01:00",
     "end": "2027-02-10T20:30:00+01:00",
@@ -120,10 +120,130 @@
     }
   },
   {
-    "id": "cb700035-f910-4d77-b3a4-f6298508374f-2027-03-10T19:30:00+01:00",
+    "id": "7ca7c000-2c71-4fee-bb2d-0fda2f8843d1-2027-03-10T19:30:00+01:00",
     "title": "Réunion Cap Ouest",
     "start": "2027-03-10T19:30:00+01:00",
     "end": "2027-03-10T20:30:00+01:00",
+    "allDay": false,
+    "category": "Réunion",
+    "extendedProps": {
+      "description": "",
+      "location": "Les ardrières, Le Mans"
+    }
+  },
+  {
+    "id": "7ca7c000-2c71-4fee-bb2d-0fda2f8843d1-2027-04-14T19:30:00+02:00",
+    "title": "Réunion Cap Ouest",
+    "start": "2027-04-14T19:30:00+02:00",
+    "end": "2027-04-14T20:30:00+02:00",
+    "allDay": false,
+    "category": "Réunion",
+    "extendedProps": {
+      "description": "",
+      "location": "Les ardrières, Le Mans"
+    }
+  },
+  {
+    "id": "7ca7c000-2c71-4fee-bb2d-0fda2f8843d1-2027-05-12T19:30:00+02:00",
+    "title": "Réunion Cap Ouest",
+    "start": "2027-05-12T19:30:00+02:00",
+    "end": "2027-05-12T20:30:00+02:00",
+    "allDay": false,
+    "category": "Réunion",
+    "extendedProps": {
+      "description": "",
+      "location": "Les ardrières, Le Mans"
+    }
+  },
+  {
+    "id": "7ca7c000-2c71-4fee-bb2d-0fda2f8843d1-2027-06-09T19:30:00+02:00",
+    "title": "Réunion Cap Ouest",
+    "start": "2027-06-09T19:30:00+02:00",
+    "end": "2027-06-09T20:30:00+02:00",
+    "allDay": false,
+    "category": "Réunion",
+    "extendedProps": {
+      "description": "",
+      "location": "Les ardrières, Le Mans"
+    }
+  },
+  {
+    "id": "7ca7c000-2c71-4fee-bb2d-0fda2f8843d1-2027-07-14T19:30:00+02:00",
+    "title": "Réunion Cap Ouest",
+    "start": "2027-07-14T19:30:00+02:00",
+    "end": "2027-07-14T20:30:00+02:00",
+    "allDay": false,
+    "category": "Réunion",
+    "extendedProps": {
+      "description": "",
+      "location": "Les ardrières, Le Mans"
+    }
+  },
+  {
+    "id": "7ca7c000-2c71-4fee-bb2d-0fda2f8843d1-2027-08-11T19:30:00+02:00",
+    "title": "Réunion Cap Ouest",
+    "start": "2027-08-11T19:30:00+02:00",
+    "end": "2027-08-11T20:30:00+02:00",
+    "allDay": false,
+    "category": "Réunion",
+    "extendedProps": {
+      "description": "",
+      "location": "Les ardrières, Le Mans"
+    }
+  },
+  {
+    "id": "7ca7c000-2c71-4fee-bb2d-0fda2f8843d1-2027-09-08T19:30:00+02:00",
+    "title": "Réunion Cap Ouest",
+    "start": "2027-09-08T19:30:00+02:00",
+    "end": "2027-09-08T20:30:00+02:00",
+    "allDay": false,
+    "category": "Réunion",
+    "extendedProps": {
+      "description": "",
+      "location": "Les ardrières, Le Mans"
+    }
+  },
+  {
+    "id": "7ca7c000-2c71-4fee-bb2d-0fda2f8843d1-2027-10-13T19:30:00+02:00",
+    "title": "Réunion Cap Ouest",
+    "start": "2027-10-13T19:30:00+02:00",
+    "end": "2027-10-13T20:30:00+02:00",
+    "allDay": false,
+    "category": "Réunion",
+    "extendedProps": {
+      "description": "",
+      "location": "Les ardrières, Le Mans"
+    }
+  },
+  {
+    "id": "7ca7c000-2c71-4fee-bb2d-0fda2f8843d1-2027-11-10T19:30:00+01:00",
+    "title": "Réunion Cap Ouest",
+    "start": "2027-11-10T19:30:00+01:00",
+    "end": "2027-11-10T20:30:00+01:00",
+    "allDay": false,
+    "category": "Réunion",
+    "extendedProps": {
+      "description": "",
+      "location": "Les ardrières, Le Mans"
+    }
+  },
+  {
+    "id": "7ca7c000-2c71-4fee-bb2d-0fda2f8843d1-2027-12-08T19:30:00+01:00",
+    "title": "Réunion Cap Ouest",
+    "start": "2027-12-08T19:30:00+01:00",
+    "end": "2027-12-08T20:30:00+01:00",
+    "allDay": false,
+    "category": "Réunion",
+    "extendedProps": {
+      "description": "",
+      "location": "Les ardrières, Le Mans"
+    }
+  },
+  {
+    "id": "7ca7c000-2c71-4fee-bb2d-0fda2f8843d1-2028-01-12T19:30:00+01:00",
+    "title": "Réunion Cap Ouest",
+    "start": "2028-01-12T19:30:00+01:00",
+    "end": "2028-01-12T20:30:00+01:00",
     "allDay": false,
     "category": "Réunion",
     "extendedProps": {
