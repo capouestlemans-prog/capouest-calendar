@@ -1,6 +1,9 @@
 name: Synchroniser calendrier CAP OUEST
 on:
-  workflow_dispatch:
+    push:
+    branches:
+      - fullcalendar-test
+      workflow_dispatch:
   schedule:
     - cron: '17,47 * * * *'
 permissions:
