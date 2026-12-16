@@ -46,7 +46,7 @@ function range(e){const a=day(parse(e.start)),b=day(parse(e.end||e.start));const
 function label(e){return (icons[e.category]||'📌')+' '+e.title}
 function crew(e){const m=String(e.extendedProps?.description||'').match(/(?:^|\n)\s*(?:ÉQUIPAGE|EQUIPAGE)\s*:\s*([^\n\r]*)/i);return m?m[1].trim():''}
 function el(tag,cls,text){const x=document.createElement(tag);if(cls)x.className=cls;if(text!==undefined)x.textContent=text;return x}
-function showDay(date,items){$('dayTitle').textContent='Événements du '+fmt(date);const h=$('dayItems');h.replaceChildren();items.forEach(e=>{const b=el('button','day-event',label(e));b.type='button';b.onclick=()=>{$('dayDialog').close();show(e)};h.append(b)});$('dayDialog').showModal()}
+function showDay(date,items,endDate=date){$('dayTitle').textContent='Événements du '+fmt(date)+(endDate.getTime()!==date.getTime()?' au '+fmt(endDate):'');const h=$('dayItems');h.replaceChildren();items.forEach(e=>{const b=el('button','day-event',label(e));b.type='button';b.onclick=()=>{$('dayDialog').close();show(e)};h.append(b)});$('dayDialog').showModal()}
 $('closeDay').onclick=()=>$('dayDialog').close();
 function renderMonths(){
  const host=$('months');host.replaceChildren();const total=mobile()?1:12;
@@ -75,7 +75,31 @@ function renderMonths(){
    const needsMore=new Set();for(let d=0;d<7;d++)if(hidden.some(v=>v.col<=d&&d<v.col+v.len))needsMore.add(d);
    const blocked=(v,d)=>needsMore.has(d)&&v.lane===capacity-1;
    for(const v of visible){let start=-1;for(let d=v.col;d<=v.col+v.len;d++){const allowed=d<v.col+v.len&&!blocked(v,d);if(allowed&&start<0)start=d;if(!allowed&&start>=0){const len=d-start,btn=el('button','span-event',label(v.e));btn.type='button';btn.style.background=colors[v.e.category]||'#416C85';btn.style.left=`calc(${start} * 100% / 7 + 3px)`;btn.style.width=`calc(${len} * 100% / 7 - 6px)`;btn.style.top=(base+v.lane*step)+'px';btn.style.height=(compact?17:24)+'px';btn.onclick=()=>show(v.e);week.append(btn);start=-1}}}
-   for(let d=0;d<7;d++){const date=addDays(first,d),dayEvents=spans.filter(v=>v.col<=d&&d<v.col+v.len),hiddenCount=dayEvents.filter(v=>v.lane>=capacity||blocked(v,d)).length;if(!hiddenCount)continue;const more=el('button','more-event','+'+hiddenCount);more.type='button';more.title='Voir les '+dayEvents.length+' événements du '+fmt(date);more.setAttribute('aria-label',more.title);more.style.left=`calc(${d} * 100% / 7 + 2px)`;more.style.width='calc(100% / 7 - 4px)';more.style.top=(base+(capacity-1)*step)+'px';more.style.height='17px';more.onclick=()=>showDay(date,dayEvents.map(v=>v.e));week.append(more)}
+   // Regrouper les jours consécutifs ayant exactement les mêmes événements masqués.
+   const groups=[];
+   for(let d=0;d<7;d++){
+    const dayEvents=spans.filter(v=>v.col<=d&&d<v.col+v.len);
+    const unseen=dayEvents.filter(v=>v.lane>=capacity||blocked(v,d));
+    if(!unseen.length)continue;
+    const key=unseen.map(v=>spans.indexOf(v)).sort((a,b)=>a-b).join(',');
+    const prev=groups[groups.length-1];
+    if(prev&&prev.end===d-1&&prev.key===key){prev.end=d;continue}
+    groups.push({start:d,end:d,key,unseen});
+   }
+   for(const g of groups){
+    const from=addDays(first,g.start),to=addDays(first,g.end);
+    const items=[...new Set(spans.filter(v=>v.col<=g.end&&v.col+v.len-1>=g.start).map(v=>v.e))];
+    const more=el('button','more-event','+'+g.unseen.length);
+    more.type='button';
+    more.title='Voir les événements du '+fmt(from)+(g.end>g.start?' au '+fmt(to):'');
+    more.setAttribute('aria-label',more.title);
+    more.style.left=`calc(${g.start} * 100% / 7 + 2px)`;
+    more.style.width=`calc(${g.end-g.start+1} * 100% / 7 - 4px)`;
+    more.style.top=(base+(capacity-1)*step)+'px';
+    more.style.height='17px';
+    more.onclick=()=>showDay(from,items,to);
+    week.append(more);
+   }
   }
  }
 }
