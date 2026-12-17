@@ -1,0 +1,98 @@
+name: Synchroniser calendrier CAP OUEST
+
+on:
+  push:
+    branches:
+      - fullcalendar-test
+
+  workflow_dispatch:
+
+  schedule:
+    - cron: '0 8,20 * * *'
+      timezone: 'Europe/Paris'
+
+permissions:
+  contents: write
+
+jobs:
+
+  sync:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Recuperer le depot
+        uses: actions/checkout@v4
+        with:
+          ref: fullcalendar-test
+
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Installer les dependances
+        run: |
+          python -m pip install "icalendar>=6,<8" "recurring-ical-events>=3,<5"
+
+      - name: Synchroniser Nextcloud
+        run: python sync.py
+
+      - name: Synchroniser le fichier Infos
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          curl --fail --location --silent --show-error \
+            --retry 2 \
+            --connect-timeout 15 \
+            --max-time 60 \
+            "https://capouest.girofle.cloud/s/766Kdn2N266FGHf/download" \
+            -o info-sorties.tmp
+
+          python - <<'PY'
+          from pathlib import Path
+
+          source = Path("info-sorties.tmp")
+          content = source.read_text(encoding="utf-8-sig")
+
+          if not content.strip():
+              raise ValueError("Le fichier Infos est vide")
+
+          if "<html" in content[:1000].lower() or "<!doctype html" in content[:1000].lower():
+              raise ValueError("Nextcloud a retourne une page HTML")
+
+          Path("info-sorties.txt").write_text(
+              content,
+              encoding="utf-8"
+          )
+
+          source.unlink()
+
+          print("Fichier Infos synchronise")
+          PY
+
+      - name: Enregistrer les modifications
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add events.json info-sorties.txt
+
+          if ! git diff --cached --quiet; then
+            git commit -m "Update CAP OUEST calendar and Infos"
+            git push
+          fi
+
+  workflow-keepalive:
+    name: Maintenir les synchronisations actives
+
+    if: github.event_name == 'schedule'
+
+    runs-on: ubuntu-latest
+
+    permissions:
+      actions: write
+
+    steps:
+      - name: Protection contre la desactivation
+        uses: liskin/gh-workflow-keepalive@v1
