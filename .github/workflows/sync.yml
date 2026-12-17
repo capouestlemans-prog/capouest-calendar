@@ -4,15 +4,18 @@ on:
   push:
     branches:
       - fullcalendar-test
+
   workflow_dispatch:
+
   schedule:
-     - cron: '0 8,20 * * *'
+    - cron: '0 8,20 * * *'
       timezone: 'Europe/Paris'
 
 permissions:
   contents: write
 
 jobs:
+
   sync:
     runs-on: ubuntu-latest
 
@@ -58,7 +61,11 @@ jobs:
           if "<html" in content[:1000].lower() or "<!doctype html" in content[:1000].lower():
               raise ValueError("Nextcloud a retourne une page HTML")
 
-          Path("info-sorties.txt").write_text(content, encoding="utf-8")
+          Path("info-sorties.txt").write_text(
+              content,
+              encoding="utf-8"
+          )
+
           source.unlink()
 
           print("Fichier Infos synchronise")
@@ -75,3 +82,17 @@ jobs:
             git commit -m "Update CAP OUEST calendar and Infos"
             git push
           fi
+
+  workflow-keepalive:
+    name: Maintenir les synchronisations actives
+
+    if: github.event_name == 'schedule'
+
+    runs-on: ubuntu-latest
+
+    permissions:
+      actions: write
+
+    steps:
+      - name: Protection contre la desactivation
+        uses: liskin/gh-workflow-keepalive@v1
