@@ -3,7 +3,7 @@ name: Synchroniser calendrier CAP OUEST
 on:
   push:
     branches:
-      - fullcalendar-test
+      - main
 
   workflow_dispatch:
 
