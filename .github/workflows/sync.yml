@@ -6,7 +6,8 @@ on:
       - fullcalendar-test
   workflow_dispatch:
   schedule:
-    - cron: '17,47 * * * *'
+     - cron: '0 8,20 * * *'
+      timezone: 'Europe/Paris'
 
 permissions:
   contents: write
