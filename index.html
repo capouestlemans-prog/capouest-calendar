@@ -144,6 +144,28 @@ function updateMonthRange(){
 }
 function label(e){return (icons[e.category]||'📌')+' '+e.title}
 function crew(e){const m=String(e.extendedProps?.description||'').match(/(?:^|\n)\s*(?:ÉQUIPAGE|EQUIPAGE)\s*:\s*([^\n\r]*)/i);return m?m[1].trim():''}
+function listFields(e){
+ const description=String(e.extendedProps?.description||'').replace(/\r\n?/g,'\n');
+ const lines=description.split('\n');
+ const separator=lines.findIndex(line=>line.trim()==='---');
+ const details=separator<0?lines:lines.slice(0,separator);
+
+ const skipperLine=details.find(line=>/^\s*SKIPPER\s*:/i.test(line));
+ const crewLine=details.find(line=>/^\s*(?:ÉQUIPAGE|EQUIPAGE)\s*:/i.test(line));
+
+ const skipper=skipperLine
+  ?skipperLine.replace(/^\s*SKIPPER\s*:\s*/i,'').replace(/\s*\([^)]*\)\s*$/,'').trim()
+  :'';
+
+ const equipe=crewLine
+  ?crewLine.replace(/^\s*(?:ÉQUIPAGE|EQUIPAGE)\s*:\s*/i,'').trim()
+  :'';
+
+ const comments=separator<0?''
+  :lines.slice(separator+1).map(s=>s.trim()).filter(Boolean).join(' | ');
+
+ return {skipper,equipe,comments};
+}
 function el(tag,cls,text){const x=document.createElement(tag);if(cls)x.className=cls;if(text!==undefined)x.textContent=text;return x}
 function showDay(date,items,endDate=date){$('dayTitle').textContent='Événements du '+fmt(date)+(endDate.getTime()!==date.getTime()?' au '+fmt(endDate):'');const h=$('dayItems');h.replaceChildren();items.forEach(e=>{const b=el('button','day-event',label(e));b.type='button';b.onclick=()=>{$('dayDialog').close();show(e)};h.append(b)});$('dayDialog').showModal()}
 $('closeDay').onclick=()=>$('dayDialog').close();
@@ -194,8 +216,62 @@ function renderMonths(){
   }
  }
 }
-function renderList(){const h=$('list');h.replaceChildren();const end=new Date(today.getFullYear()+1,today.getMonth(),today.getDate());let count=0;events.slice().sort((a,b)=>parse(a.start)-parse(b.start)).forEach(e=>{const r=range(e);if(r.b<today||r.a>=end)return;count++;const row=el('div','list-row');row.append(el('div','range',fmt(r.a,r.b<=r.a)+(r.b>r.a?' – '+fmt(r.b):'')));const content=el('div'),btn=el('button');btn.type='button';btn.append(el('span','title',label(e)));btn.onclick=()=>show(e);content.append(btn);const loc=String(e.extendedProps?.location||'').trim();if(loc){const a=el('a','list-location','📍 '+loc);a.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(loc);a.target='_blank';a.rel='noopener noreferrer';content.append(a)}const c=crew(e);if(c)content.append(el('div','crew','Équipage : '+c));row.append(content);h.append(row)});if(!count)h.append(el('div','empty','Aucun événement à venir.'))}
-function switchView(v){view=v;$('months').hidden=v!=='month';$('list').hidden=v!=='list';$('monthTab').classList.toggle('active',v==='month');$('listTab').classList.toggle('active',v==='list');if(v==='month')renderMonths();else renderList()}
+function renderList(){
+ const h=$('list');
+ h.replaceChildren();
+ const end=new Date(today.getFullYear()+1,today.getMonth(),today.getDate());
+ let count=0;
+
+ events.slice().sort((a,b)=>parse(a.start)-parse(b.start)).forEach(e=>{
+  const r=range(e);
+  if(r.b<today||r.a>=end)return;
+  count++;
+
+  const row=el('div','list-row');
+  row.append(el('div','range',
+   fmt(r.a,r.b<=r.a)+(r.b>r.a?' – '+fmt(r.b):'')
+  ));
+
+  const content=el('div'),btn=el('button');
+  btn.type='button';
+  btn.append(el('span','title',label(e)));
+  btn.onclick=()=>show(e);
+  content.append(btn);
+
+  const loc=String(e.extendedProps?.location||'').trim();
+
+  if(loc){
+   const a=el('a','list-location','📍 '+loc);
+   a.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(loc);
+   a.target='_blank';
+   a.rel='noopener noreferrer';
+   content.append(a);
+  }
+
+  const {skipper,equipe,comments}=listFields(e);
+
+  if(comments){
+   content.append(el('span','list-comments',' 💬 '+comments));
+  }
+
+  const second=[
+   skipper?'Skipper : '+skipper:'',
+   equipe?'Équipage : '+equipe:''
+  ].filter(Boolean).join(' | ');
+
+  if(second){
+   content.append(el('div','crew',second));
+  }
+
+  row.append(content);
+  h.append(row);
+ });
+
+ if(!count){
+  h.append(el('div','empty','Aucun événement à venir.'));
+ }
+}
+ function switchView(v){view=v;$('months').hidden=v!=='month';$('list').hidden=v!=='list';$('monthTab').classList.toggle('active',v==='month');$('listTab').classList.toggle('active',v==='list');if(v==='month')renderMonths();else renderList()}
 $('monthTab').onclick=()=>switchView('month');$('listTab').onclick=()=>switchView('list');
 let touchX=null;const host=$('months');host.addEventListener('touchstart',e=>{if(mobile()&&e.touches.length===1)touchX=e.touches[0].clientX},{passive:true});host.addEventListener('touchend',e=>{if(touchX===null||!mobile())return;const dx=e.changedTouches[0].clientX-touchX;touchX=null;if(Math.abs(dx)>65){const maxMonth=monthDifference(startMonth,lastMonth);currentMonth=Math.max(0,Math.min(maxMonth,currentMonth+(dx<0?1:-1)));renderMonths()}},{passive:true});
 window.addEventListener('resize',()=>{if(view==='month')renderMonths()});window.visualViewport?.addEventListener('resize',()=>{if(view==='month'&&portrait())renderMonths()});
