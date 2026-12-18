@@ -360,14 +360,14 @@
     }
   },
   {
-    "id": "076987f8-fbba-58e8-b7b4-3fae96d859af-2026-12-14",
+    "id": "076987f8-fbba-58e8-b7b4-3fae96d859af-2026-12-15",
     "title": "Sortie Astéria - complet",
-    "start": "2026-12-14",
-    "end": "2026-12-18",
+    "start": "2026-12-15",
+    "end": "2026-12-17",
     "allDay": true,
     "category": "Voyage",
     "extendedProps": {
-      "description": "SKIPPER: Pascal (06 65 27 28 02)\nÉQUIPAGE : Gérard, Patrick Fortier",
+      "description": "SKIPPER: Pascal (06 65 27 28 02)\nÉQUIPAGE : Gérard, Patrick Fortier\n---",
       "location": "Le Crouesty"
     }
   },
@@ -385,19 +385,19 @@
   },
   {
     "id": "abaad045-1a33-4b80-9c9e-626bcd733055-2027-01-22",
-    "title": "Zappa - reste 4 places",
+    "title": "Zappa - reste 5 places",
     "start": "2027-01-22",
     "end": "2027-01-25",
     "allDay": true,
     "category": "Voyage",
     "extendedProps": {
-      "description": "SKIPPER: Henri (06 77 16 76 83)\nÉQUIPAGE : Julien / Jacques\n----\nPrévoir un cadeau",
+      "description": "SKIPPER: Henri (06 77 16 76 83)\nÉQUIPAGE : Jacques\n---\nPrévoir un cadeau",
       "location": "Kernével"
     }
   },
   {
     "id": "c73ae9c4-73ed-4b2e-8be4-b3b61f1a3e2e-2027-01-23",
-    "title": "Astéria - reste 1 place",
+    "title": "Astéria - Complet",
     "start": "2027-01-23",
     "end": "2027-01-25",
     "allDay": true,
@@ -415,7 +415,7 @@
     "allDay": true,
     "category": "Voyage",
     "extendedProps": {
-      "description": "SKIPPER: Marc (06 22 43 58 06)\nÉQUIPAGE : Marc, Christelle, Christine, Claire, Sylvain, Ivan , Dahbia\n----\nPrévoir un cadeau",
+      "description": "SKIPPER: Marc (06 22 43 58 06)\nÉQUIPAGE : Marc, Christelle, Christine, Claire, Sylvain, Ivan , Dahbia\n---\nPrévoir un cadeau",
       "location": "Le Crouesty"
     }
   },
@@ -427,19 +427,19 @@
     "allDay": true,
     "category": "Voyage",
     "extendedProps": {
-      "description": "SKIPPER: Thierry (07 69 81 09 87)\nÉQUIPAGE :\n----\nRendez-vous la veille pour ceux qui peuvent.\nRetour dimanche après-midi.\nPrévoir un cadeau",
+      "description": "SKIPPER: Thierry (07 69 81 09 87)\nÉQUIPAGE :\n---\nRendez-vous la veille pour ceux qui peuvent.\nRetour dimanche après-midi.\nPrévoir un cadeau",
       "location": "Le Crouesty"
     }
   },
   {
     "id": "15c2f4be-dc1c-413c-982b-b3086c5ad3ff-2027-01-23",
-    "title": "Nisyros- reste 1 place",
+    "title": "Nisyros- reste 2 places",
     "start": "2027-01-23",
     "end": "2027-01-25",
     "allDay": true,
     "category": "Voyage",
     "extendedProps": {
-      "description": "SKIPPER: Christophe (06.33.60.04.79)\nÉQUIPAGE : Arnaud, Aymeric\n----\nPrévoir un cadeau",
+      "description": "SKIPPER: Christophe (06.33.60.04.79)\nÉQUIPAGE : Arnaud\n---\nPrévoir un cadeau",
       "location": "La Trinité sur Mer"
     }
   },
