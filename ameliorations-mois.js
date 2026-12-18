@@ -8,8 +8,27 @@
  .span-event{position:absolute}
  .month-availability{position:absolute;right:3px;top:2px;width:9px;height:9px;border-radius:50%;border:1px solid white;pointer-events:none;box-shadow:0 0 0 1px #ffffff77}
  .month-availability.available{background:#28b463}.month-availability.limited{background:#f6ae2d}.month-availability.full{background:#e24a4a}
- .month-preview{position:fixed;z-index:9999;max-width:min(370px,calc(100vw - 20px));background:#fff;color:#123d72;border:1px solid #a4c9e1;border-radius:9px;padding:13px 16px;box-shadow:0 9px 26px #0004;font:15px/1.45 Arial,sans-serif;pointer-events:none;white-space:pre-line;overflow-wrap:anywhere}
- .month-preview strong{display:block;font-size:17px;margin-bottom:5px}
+ .month-preview{
+ position:fixed;
+ z-index:9999;
+ max-width:min(520px,calc(100vw - 20px));
+ background:#fff;
+ color:#123d72;
+ border:1px solid #a4c9e1;
+ border-radius:12px;
+ padding:22px 26px;
+ box-shadow:0 9px 26px #0004;
+ font:clamp(20px,1.5vw,25px)/1.5 Arial,sans-serif;
+ pointer-events:none;
+ white-space:pre-line;
+ overflow-wrap:anywhere;
+}
+
+.month-preview strong{
+ display:block;
+ font-size:clamp(26px,2vw,34px);
+ margin-bottom:12px;
+}
  .more-event{min-height:17px;min-width:32px;font-size:12px;padding:1px 3px}
  #dayDialog .day-event{padding:14px 10px;min-height:48px;border-radius:5px;margin:3px 0}
  @media(max-width:700px){.more-event{min-height:17px;min-width:26px;font-size:11px;padding:1px 2px}}
