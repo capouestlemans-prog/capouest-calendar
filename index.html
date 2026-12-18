@@ -105,6 +105,12 @@
  .print-page.quarter .print-month{flex:1 1 0;min-height:0}
  .print-page.quarter .print-grid tbody tr{height:16.666%}
 }
+/* Commentaires dans la vue Liste */
+.list-comments {
+  color: #526879;
+  font-weight: normal;
+  overflow-wrap: anywhere;
+}
 </style></head><body>
 <header><a class="brand" href="https://www.facebook.com/CapOuestLeMans" target="_blank" rel="noopener noreferrer"><img src="logo-capouest.png" alt="Logo CAP OUEST" onerror="this.style.display='none'"><span>CAP OUEST</span></a><nav class="links" aria-label="Liens CAP OUEST"><a href="https://capouest.girofle.cloud/" target="_blank" rel="noopener noreferrer">📁 Dossier Adhérents</a><button id="info" type="button">ℹ️ Infos</button><a href="mailto:capouestlemans@gmail.com">✉️ Contact</a><a href="https://www.helloasso.com/associations/cap-ouest/adhesions/cap-ouest-le-mans-adhesion-2027" target="_blank" rel="noopener noreferrer">🎫 Adhésion</a></nav></header>
 <main><div class="toolbar"><div class="tabs"><button id="monthTab" class="active" type="button">Mois</button><button id="listTab" type="button">Liste</button></div><span id="versionDate" class="version">Version : date de synchronisation indisponible</span><button id="printButton" type="button">🖨️ Imprimer</button></div><p id="message" role="status"></p><section id="months"></section><section id="list" hidden></section></main>
