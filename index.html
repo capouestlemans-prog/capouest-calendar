@@ -105,7 +105,11 @@
 .list-availability.limited{color:#805000;background:#fff0c4;border:1px solid #d9b45a}
 .list-availability.full{color:#8e3030;background:#ffe0df;border:1px solid #e5a3a0}
 </style></head><body>
-<header><a class="brand" href="https://www.facebook.com/CapOuestLeMans" target="_blank" rel="noopener noreferrer"><img src="logo-capouest.png" alt="Logo CAP OUEST" onerror="this.style.display='none'"><span>CAP OUEST</span></a><nav class="links" aria-label="Liens CAP OUEST"><a href="https://capouest.girofle.cloud/" target="_blank" rel="noopener noreferrer">📁 Dossier Adhérents</a><button id="info" type="button">ℹ️ Infos</button><a href="mailto:capouestlemans@gmail.com">✉️ Contact</a><a href="https://www.helloasso.com/associations/cap-ouest/adhesions/cap-ouest-le-mans-adhesion-2027" target="_blank" rel="noopener noreferrer">🎫 Adhésion</a></nav></header>
+<header><a class="brand" href="https://www.facebook.com/CapOuestLeMans" target="_blank" rel="noopener noreferrer"><img src="logo-capouest.png" alt="Logo CAP OUEST" onerror="this.style.display='none'"><span>CAP OUEST</span></a><nav class="links" aria-label="Liens CAP OUEST"><a href="https://capouest.girofle.cloud/s/aXT56zEkDwP4EsC"
+   target="_blank"
+   rel="noopener noreferrer">
+   👥 Trombinoscope
+</a><a href="https://capouest.girofle.cloud/" target="_blank" rel="noopener noreferrer">📁 Dossier Adhérents</a><button id="info" type="button">ℹ️ Infos</button><a href="mailto:capouestlemans@gmail.com">✉️ Contact</a><a href="https://www.helloasso.com/associations/cap-ouest/adhesions/cap-ouest-le-mans-adhesion-2027" target="_blank" rel="noopener noreferrer">🎫 Adhésion</a></nav></header>
 <main><div class="toolbar"><div class="tabs"><button id="monthTab" class="active" type="button">Mois</button><button id="listTab" type="button">Liste</button></div><span id="versionDate" class="version">Version : date de synchronisation indisponible</span><button id="printButton" type="button">🖨️ Imprimer</button></div><p id="message" role="status"></p><section id="months"></section><section id="list" hidden></section></main>
 <dialog id="details"><h2 id="detailTitle"></h2><p id="detailDate"></p><p id="detailLocation"></p><div id="detailDescription" class="desc"></div><div class="actions"><button id="addCalendar" type="button">📅 Ajouter à mon calendrier</button><button class="secondary" id="closeDetail" type="button">Fermer</button></div></dialog>
 <dialog id="infoDialog"><h2>ℹ️ Infos</h2><div id="infoText" class="desc"></div><div class="actions"><button id="closeInfo" type="button">Fermer</button></div></dialog>
@@ -238,8 +242,36 @@ function switchView(v){view=v;$('months').hidden=v!=='month';$('list').hidden=v!
 $('monthTab').onclick=()=>switchView('month');$('listTab').onclick=()=>switchView('list');
 let touchX=null;const host=$('months');host.addEventListener('touchstart',e=>{if(mobile()&&e.touches.length===1)touchX=e.touches[0].clientX},{passive:true});host.addEventListener('touchend',e=>{if(touchX===null||!mobile())return;const dx=e.changedTouches[0].clientX-touchX;touchX=null;if(Math.abs(dx)>65){const maxMonth=monthDifference(startMonth,lastMonth);currentMonth=Math.max(0,Math.min(maxMonth,currentMonth+(dx<0?1:-1)));renderMonths()}},{passive:true});
 window.addEventListener('resize',()=>{if(view==='month')renderMonths()});window.visualViewport?.addEventListener('resize',()=>{if(view==='month'&&portrait())renderMonths()});
-function linkPhones(target,text){target.replaceChildren();const pattern=/(?:\+33[\s.\-\u00a0]*(?:\(0\)[\s.\-\u00a0]*)?|(?<![\d+])0)1-9{4}(?!\d)/g;let pos=0;for(const match of text.matchAll(pattern)){const index=match.index,raw=match[0];if(index<pos||index>0&&/[\d+]/.test(text[index-1]))continue;target.append(document.createTextNode(text.slice(pos,index)));const digits=raw.replace(/[^\d+]/g,''),normalized=digits.startsWith('+33')?'+33'+digits.slice(3).replace(/^0/,''):digits;const a=document.createElement('a');a.href='tel:'+normalized;a.textContent=raw;target.append(a);pos=index+raw.length}target.append(document.createTextNode(text.slice(pos)))}
-function show(e){selected=e;$('detailTitle').textContent=label(e);const r=range(e);$('detailDate').textContent=fmt(r.a,r.b<=r.a)+(r.b>r.a?' – '+fmt(r.b):'')+(e.allDay?'':' · '+parse(e.start).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}));const place=String(e.extendedProps?.location||''),p=$('detailLocation');p.replaceChildren();if(place){const a=el('a','','📍 '+place);a.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(place);a.target='_blank';a.rel='noopener noreferrer';p.append(a)}linkPhones($('detailDescription'),String(e.extendedProps?.description||''));$('details').showModal()}
+function linkPhones(target, text) {
+  target.replaceChildren();
+
+  const pattern = /(?:\+33?:[\s.\-\u00a0]*\d{2}{4}(?!\d)/g;
+
+  let pos = 0;
+
+  for (const match of text.matchAll(pattern)) {
+    const index = match.index;
+    const raw = match[0];
+
+    target.append(document.createTextNode(text.slice(pos, index)));
+
+    const digits = raw.replace(/[^\d+]/g, '');
+
+    const normalized = digits.startsWith('+33')
+      ? digits
+      : digits;
+
+    const a = document.createElement('a');
+    a.href = 'tel:' + normalized;
+    a.textContent = raw;
+
+    target.append(a);
+    pos = index + raw.length;
+  }
+
+  target.append(document.createTextNode(text.slice(pos)));
+}
+ function show(e){selected=e;$('detailTitle').textContent=label(e);const r=range(e);$('detailDate').textContent=fmt(r.a,r.b<=r.a)+(r.b>r.a?' – '+fmt(r.b):'')+(e.allDay?'':' · '+parse(e.start).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}));const place=String(e.extendedProps?.location||''),p=$('detailLocation');p.replaceChildren();if(place){const a=el('a','','📍 '+place);a.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(place);a.target='_blank';a.rel='noopener noreferrer';p.append(a)}linkPhones($('detailDescription'),String(e.extendedProps?.description||''));$('details').showModal()}
 $('closeDetail').onclick=()=>$('details').close();$('closeInfo').onclick=()=>$('infoDialog').close();$('info').onclick=async()=>{$('infoText').textContent='Chargement…';$('infoDialog').showModal();try{const r=await fetch('info-sorties.txt?ts='+Date.now());if(!r.ok)throw Error('HTTP '+r.status);$('infoText').textContent=await r.text()}catch(e){$('infoText').textContent='Informations indisponibles.'}};
 function escapeIcs(s){return String(s||'').replace(/\\/g,'\\\\').replace(/\r?\n/g,'\\n').replace(/,/g,'\\,').replace(/;/g,'\\;')}
 function stamp(d){return d.getUTCFullYear()+String(d.getUTCMonth()+1).padStart(2,'0')+String(d.getUTCDate()).padStart(2,'0')+'T'+String(d.getUTCHours()).padStart(2,'0')+String(d.getUTCMinutes()).padStart(2,'0')+String(d.getUTCSeconds()).padStart(2,'0')+'Z'}
