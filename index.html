@@ -271,7 +271,44 @@ function linkPhones(target, text) {
   target.append(document.createTextNode(text.slice(pos)));
 }
  function show(e){selected=e;$('detailTitle').textContent=label(e);const r=range(e);$('detailDate').textContent=fmt(r.a,r.b<=r.a)+(r.b>r.a?' – '+fmt(r.b):'')+(e.allDay?'':' · '+parse(e.start).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}));const place=String(e.extendedProps?.location||''),p=$('detailLocation');p.replaceChildren();if(place){const a=el('a','','📍 '+place);a.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(place);a.target='_blank';a.rel='noopener noreferrer';p.append(a)}linkPhones($('detailDescription'),String(e.extendedProps?.description||''));$('details').showModal()}
-$('closeDetail').onclick=()=>$('details').close();$('closeInfo').onclick=()=>$('infoDialog').close();$('info').onclick=async()=>{$('infoText').textContent='Chargement…';$('infoDialog').showModal();try{const r=await fetch('info-sorties.txt?ts='+Date.now());if(!r.ok)throw Error('HTTP '+r.status);$('infoText').textContent=await r.text()}catch(e){$('infoText').textContent='Informations indisponibles.'}};
+function linkUrls(target, text) {
+  target.replaceChildren();
+
+  const pattern = /https?:\/\/[^\s<>"']+/gi;
+  let pos = 0;
+
+  for (const match of text.matchAll(pattern)) {
+    const index = match.index;
+    const raw = match[0];
+
+    const url = raw.replace(/[.,;!?)]*$/, '');
+
+    target.append(
+      document.createTextNode(text.slice(pos, index))
+    );
+
+    const a = document.createElement('a');
+    a.href = url;
+    a.textContent = url;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+
+    target.append(a);
+
+    pos = index + raw.length;
+
+    if (raw.length > url.length) {
+      target.append(
+        document.createTextNode(raw.slice(url.length))
+      );
+    }
+  }
+
+  target.append(
+    document.createTextNode(text.slice(pos))
+  );
+}
+ $('closeDetail').onclick=()=>$('details').close();$('closeInfo').onclick=()=>$('infoDialog').close();$('info').onclick=async()=>{$('infoText').textContent='Chargement…';$('infoDialog').showModal();try{const r=await fetch('info-sorties.txt?ts='+Date.now());if(!r.ok)throw Error('HTTP '+r.status);linkUrls($('infoText'), await r.text()))}catch(e){$('infoText').textContent='Informations indisponibles.'}};
 function escapeIcs(s){return String(s||'').replace(/\\/g,'\\\\').replace(/\r?\n/g,'\\n').replace(/,/g,'\\,').replace(/;/g,'\\;')}
 function stamp(d){return d.getUTCFullYear()+String(d.getUTCMonth()+1).padStart(2,'0')+String(d.getUTCDate()).padStart(2,'0')+'T'+String(d.getUTCHours()).padStart(2,'0')+String(d.getUTCMinutes()).padStart(2,'0')+String(d.getUTCSeconds()).padStart(2,'0')+'Z'}
 function compactDate(s){return s.slice(0,10).replace(/-/g,'')}
