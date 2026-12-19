@@ -48,7 +48,7 @@ jobs:
             --retry 2 \
             --connect-timeout 15 \
             --max-time 60 \
-            "https://capouest.girofle.cloud/s/766Kdn2N266FGHf/download" \
+            "https://capouest.girofle.cloud/s/9QTeoC32WRat4i3/download" \
             -o info-sorties.tmp
 
           python - <<'PY'
